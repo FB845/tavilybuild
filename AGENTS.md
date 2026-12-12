@@ -1,6 +1,6 @@
 # Agent guide
 
-Team repo for Claude x Tavily Build Day: a student e-bike safety signal for Orange County school districts. **Read [`docs/BRIEF.md`](docs/BRIEF.md) first**, then [`docs/DATA.md`](docs/DATA.md) before reading or writing anything in `data/`.
+Team repo for **Slow Zone** (Claude x Tavily Build Day): a student e-bike safety signal for Orange County school districts. **Read [`docs/BRIEF.md`](docs/BRIEF.md) first**, then [`docs/DATA.md`](docs/DATA.md) before reading or writing anything in `data/`.
 
 ## Project rules
 

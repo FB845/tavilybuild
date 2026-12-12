@@ -1,6 +1,6 @@
 # Project brief
 
-**Working title:** TBD · **Event:** Claude x Tavily Build Day · **Track:** City Hall Decoded or Open lane (team to confirm)
+**Name:** Slow Zone · **Event:** Claude x Tavily Build Day · **Track:** City Hall Decoded or Open lane (team to confirm)
 
 ## One line
 
@@ -104,7 +104,7 @@ nuisance → near miss → contact → injury → death
 
 **Data hook:** from January 1, 2027, SB 1167 requires police crash reports to record the e-bike's label, so crash data will start separating e-bikes from e-motos. See [`research/landscape.md`](research/landscape.md).
 
-**Open decisions:** the name, the pilot district and the track.
+**Open decisions:** the pilot district and the track.
 
 ## Research
 

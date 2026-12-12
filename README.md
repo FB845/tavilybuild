@@ -1,6 +1,6 @@
-# tavilybuild
+# Slow Zone
 
-**Claude x Tavily Build Day** · working title TBD
+**Claude x Tavily Build Day** · repo: `tavilybuild`
 
 A privacy-safe picture of where and when student e-bike trouble happens on the way to school in Orange County, so school districts can act before it turns into injuries. Built from crossing guard tallies, staff reports, public records found with Tavily, and state crash data. Then ways to change behavior that don't involve shaming kids. Full plan: [`docs/BRIEF.md`](docs/BRIEF.md).
 

@@ -1,7 +1,7 @@
 [project]
 name = "tavilybuild"
 version = "0.1.0"
-description = "Claude x Tavily Build Day: student e-bike safety signal for Orange County school districts."
+description = "Slow Zone (Claude x Tavily Build Day): student e-bike safety signal for Orange County school districts."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
