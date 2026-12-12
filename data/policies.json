@@ -1,0 +1,1078 @@
+[
+  {
+    "district": "Anaheim Elementary School District",
+    "district_type": "elementary",
+    "cities": [
+      "Anaheim"
+    ],
+    "k8_ebike_ban": null,
+    "ebikes_allowed_grades": null,
+    "permit_required": null,
+    "course_required": null,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "No district-wide e-bike policy found as of 2026-12-12. The 2025-26 Parent-Student Rights and Responsibilities handbook covers only ordinary bicycles: students in grades 4-6 may ride bikes to school, must wear a helmet, lock bikes in the rack and walk them on school grounds. E-bikes are not mentioned. The 2026-27 handbook page (updated Aug 5, 2026) exists but its PDF could not be read. TK-6 district; students go on to Anaheim Union HSD.",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://anaheimelementary.org/wp-content/uploads/2025/07/2025-26-Parent-Student-RR-Handbook-ENG.pdf",
+        "title": "AESD Parent-Student Rights and Responsibilities 2025-2026 (Bicycles section)"
+      },
+      {
+        "url": "https://anaheimelementary.org/parent-student-handbook",
+        "title": "AESD Parent-Student Handbook page"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Anaheim Union High School District",
+    "district_type": "high",
+    "cities": [
+      "Anaheim",
+      "Buena Park",
+      "Cypress",
+      "La Palma",
+      "Stanton"
+    ],
+    "k8_ebike_ban": null,
+    "ebikes_allowed_grades": null,
+    "permit_required": null,
+    "course_required": null,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "No district-wide e-bike policy found as of 2026-12-12; serves grades 7-12 (junior highs and high schools), so rules vary by school. Lexington Junior High (2025-26): to park an e-bike on campus, students must complete a safety course presentation, a quiz and a signed contract. Ball Junior High (2025-26): scooters and e-bikes over 20 mph not allowed; helmets required; e-bikes walked on campus and locked. Dale Junior High: bikes, scooters, skateboards and e-bikes must be walked on and off campus and locked. Katella High: riding bikes or skateboards on campus earns Saturday School. Cypress High (2024-25): bikes and scooters ridden on campus may be confiscated and released only to a parent. k8_ebike_ban left null: no district-wide rule, though the district serves grades 7-8.",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://lexington.auhsd.us/files/user/3877/file/Lexington-Policy-Pages-2025-26(1).pdf",
+        "title": "Lexington Junior High 2025-26 Policy Pages"
+      },
+      {
+        "url": "https://ball.auhsd.us/files/user/1/file/Ball-2025-2026-Planner-Pages-FINAL.pdf",
+        "title": "Ball Junior High 2025-2026 Planner Pages"
+      },
+      {
+        "url": "https://dale.auhsd.us/view/58834.pdf",
+        "title": "Dale Junior High student guidelines (Bicycles/Scooters/Skateboards/E-Bikes)"
+      },
+      {
+        "url": "https://katella.auhsd.us/Katella/6206-Valuables-Bikes-and-Skateboards-Policy.html",
+        "title": "Katella High - Valuables, Bikes and Skateboards Policy"
+      },
+      {
+        "url": "https://cypress.auhsd.us/files/page/83621/24_25_CHS_Student_Expectations.pdf",
+        "title": "Cypress High 2024-25 Student Expectations & Policies"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Brea Olinda Unified School District",
+    "district_type": "unified",
+    "cities": [
+      "Brea"
+    ],
+    "k8_ebike_ban": false,
+    "ebikes_allowed_grades": "6-12 (district news release says permits are offered to secondary students and 6th graders)",
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": "Brea Police Department in-person e-bike safety class (about 1 hour); district online permit form also lists the CHP bike safety course plus a Providence Mission Hospital video, each with a quiz",
+    "parent_attendance_required": true,
+    "numbered_sticker": null,
+    "consequences": "Progressive discipline logged in the student system: warning/reteach and student conference, parent contact, school consequence, then a warning letter before e-bike permit suspension. A removed sticker must be reported for replacement or investigation.",
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "Program started in the 2025-26 school year as a partnership with the City of Brea and Brea PD; no board policy number found. Free permit sticker, valid one school year, placed near the handlebars; class + permit application must be redone every year. District page says students attend the class with at least one parent/guardian, then submit an attestation (parent and student initials) and pick up the sticker at their school. After the class Brea PD sends a certificate used to apply for the permit and register the e-bike. Brea High still requires the permit for 2026-27 (Brea PD class scheduled July 27, 2026). Brea PD can refer juvenile offenders and their parents to e-bike education instead of a fine; city doubled e-bike fines in Aug 2026. The district's E-Bike Safety page URL returned 'page not found' on 2026-12-12, so parent-attendance detail comes from the indexed version of that page.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.bousd.us/apps/news/article/2083894",
+        "title": "BOUSD Launches New E-Bike Safety Program in Partnership with City of Brea and Brea PD"
+      },
+      {
+        "url": "https://www.bousd.us/apps/pages/e-bikesafety",
+        "title": "E-bike Safety - Brea Olinda Unified School District"
+      },
+      {
+        "url": "https://bohs.bousd.us/o/bohs/article/3034754",
+        "title": "BOUSD E-Bike Safety - Brea Olinda High School (July 16, 2026)"
+      },
+      {
+        "url": "https://form.jotform.com/251565112046045",
+        "title": "BOUSD E-Bike Safety Course and Permit Application"
+      },
+      {
+        "url": "https://ca-brea.civicplus.com/1811/E-Bike-Ordinance",
+        "title": "E-Bike Ordinance - City of Brea"
+      },
+      {
+        "url": "https://voiceofoc.org/2026/08/brea-doubles-e-bike-fines",
+        "title": "Brea Doubles E-Bike Fines - Voice of OC"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Buena Park School District",
+    "district_type": "elementary",
+    "cities": [
+      "Buena Park",
+      "La Palma",
+      "Fullerton",
+      "Anaheim"
+    ],
+    "k8_ebike_ban": false,
+    "ebikes_allowed_grades": null,
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": "Administrative regulation on e-bike safety, reported as \"AR 51-42\" (number as transcribed in a meeting summary)",
+    "adopted": null,
+    "notes": "TK-8 district. According to an automated summary of a board meeting around Oct 9, 2026, staff presented a new administrative regulation: Class 1 and Class 2 e-bikes (20 mph max) are allowed on campuses with a signed permission form, training and a parking sticker. Families pick up the form at the school office, site administrators review it, approved bikes get a parking sticker, and students must walk bikes on campus and lock them. Two students held permits at the time. Board members asked about enforcing against tampered bikes. Grades allowed, training provider, who signs the form, sticker numbering and penalties were not stated. Not confirmed on the district website (bpsd.us).",
+    "confidence": "low",
+    "sources": [
+      {
+        "url": "https://citizenportal.ai/articles/10868456/california/school-districts/buena-park-school-district/buena-park-presents-e-bike-safety-procedures-district-will-allow-class-1-and-2-with-permission",
+        "title": "Citizen Portal: Buena Park presents e-bike safety procedures; district will allow Class 1 and 2 with permission (Oct 9, 2026)"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Capistrano Unified School District",
+    "district_type": "unified",
+    "cities": [
+      "San Juan Capistrano",
+      "Dana Point",
+      "San Clemente",
+      "Laguna Niguel",
+      "Aliso Viejo",
+      "Mission Viejo",
+      "Rancho Santa Margarita",
+      "Ladera Ranch (unincorporated)",
+      "Coto de Caza (unincorporated)"
+    ],
+    "k8_ebike_ban": false,
+    "ebikes_allowed_grades": "All grades with a school-site permit (elementary schools issue permits too; site rules vary)",
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": "CUSD E-Bicycle/Bicycle Safety Course built with the CHP, plus a Providence Mission Hospital trauma-physician video and a quiz; some sites add an SRO-led 'behind the wheel' course",
+    "parent_attendance_required": false,
+    "numbered_sticker": null,
+    "consequences": "Parking permit is a privilege and can be revoked for unsafe riding or behavior; students without a permit may not ride to school. Site examples: loss of riding privileges for at least two weeks, up to the rest of the quarter or year; Niguel Hills MS also revokes for 5+ behavior demerits.",
+    "policy_ref": "BP/AR 5142.2 Safe Routes to School Program",
+    "adopted": "2022-09-21",
+    "notes": "District-wide policy delegates details to each school: every site must set e-bike procedures covering storage, security, permits, education (training + passing a quiz), placards and enforcement, and work with law enforcement on e-bike routes. Students get a free parking placard/sticker, renewed annually; Class 3 only for age 16+. Families and students sign an attestation with the permit application. School-level rules: Vista del Mar TK-8 requires e-bikes walked on campus including the adjacent sidewalk, sticker on the bike's center neck, and an SRO 'behind the wheel' course (student must attend with a guardian) for students with a prior e-bike violation or in grade 5 and below; Niguel Hills MS and Palisades Elementary staff affix permits after the course; Fred Newhart MS requires a 2026-27 permit application. Partners: CHP, Providence Mission Hospital; district page links Orange County Sheriff's Department bike-safety resources.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.capousd.org/subsites/Safety--Student-Services/Student-Safety/E-bike-Safety/index.html",
+        "title": "E-bike Safety - Capistrano Unified School District"
+      },
+      {
+        "url": "https://simbli.eboardsolutions.com/Meetings/Attachment.aspx?S=36030799&AID=337739&MID=14969",
+        "title": "Board Report: Board Policy 5142.2, Safe Routes to School Program"
+      },
+      {
+        "url": "https://patch.com/california/lagunaniguel-danapoint/e-bike-policy-hit-capistrano-unified-schools-report",
+        "title": "E-Bike Policy To Hit Capistrano Unified Schools - Patch (Sept 26, 2022)"
+      },
+      {
+        "url": "https://niguelhills.capousd.org/__catapult_pages/f058c50d-f4a2-4933-99cb-d39bd5355cbd/Bikes.html",
+        "title": "Bikes - Niguel Hills Middle School"
+      },
+      {
+        "url": "https://vdmmakos.capousd.org/School-Info/Bike-Info/index.html",
+        "title": "Bike Info - Vista Del Mar TK-8"
+      },
+      {
+        "url": "https://palisades.capousd.org/Our-School/Bike-Permits/index.html",
+        "title": "Bike Permits - Palisades Elementary"
+      },
+      {
+        "url": "https://newhart.capousd.org/Newhart-Info/FNMS-Parking-Permits-Process-for-E-Bikes-Bicycles-Scooters-and-Skateboards/index.html",
+        "title": "FNMS Parking Permits Process for E-Bikes, Bicycles, Scooters, and Skateboards"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Centralia Elementary School District",
+    "district_type": "elementary",
+    "cities": [
+      "Buena Park",
+      "Anaheim",
+      "La Palma"
+    ],
+    "k8_ebike_ban": null,
+    "ebikes_allowed_grades": null,
+    "permit_required": null,
+    "course_required": null,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": "Bicycle rules (AR 5131): privileges revoked, parent must come take the bike home, and parent and student sign a revocation; repeated helmet violations can also cost riding privileges. Not e-bike specific.",
+    "policy_ref": "AR 5131 (bicycle privileges; not e-bike specific)",
+    "adopted": null,
+    "notes": "No district-wide e-bike policy found as of 2026-12-12. District bicycle rule (AR 5131): grades 3-6 may ride bikes with a student/parent-signed permission form on file, helmet required, bikes walked on campus. Schools differ on e-bikes: the GB Miller Elementary handbook says Class 1 and 2 e-bikes are legal for riders under 16 with a helmet and must be walked on sidewalks and campus; the Centralia Elementary School handbook says motorized vehicles are forbidden on school grounds. TK-6 district.",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://dy.cesd.us/ourpages/auto/2023/8/2/34814156/Bike%20Permission%20Slip%20grades%203%20to%206.pdf?rnd=1761931851380",
+        "title": "Centralia SD Bicycle Privileges permission slip, grades 3-6 (AR 5131)"
+      },
+      {
+        "url": "https://ml.cesd.k12.ca.us/MillerHandbook",
+        "title": "GB Miller Elementary Student and Parent Handbook (Bicycles)"
+      },
+      {
+        "url": "https://ct.cesd.us/apps/pages/index.jsp?uREC_ID=503297&type=d&pREC_ID=971463",
+        "title": "Centralia Elementary School - Student Handbook & Policy"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Cypress School District",
+    "district_type": "elementary",
+    "cities": [
+      "Cypress",
+      "Buena Park",
+      "La Palma"
+    ],
+    "k8_ebike_ban": null,
+    "ebikes_allowed_grades": null,
+    "permit_required": null,
+    "course_required": null,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "No district-wide e-bike policy found as of 2026-12-12. PK-6 district; students move to Anaheim Union HSD for grades 7-12. Board policies are kept in CSBA GAMUT, which was not readable. School newsletters (A.E. Arnold Elementary 'Weekly ROAR') shared e-bike and e-scooter safety tips pointing to the Cypress Police Department, and a Clara J. King Elementary newsletter cites the district parent/student handbook rule that students riding a bicycle, scooter or skateboard must wear a helmet.",
+    "confidence": "low",
+    "sources": [
+      {
+        "url": "https://ar.cypsd.org/fs/resource-manager/view/dec93d3c-0cc8-48ca-a310-1c0dff17f8ad",
+        "title": "A.E. Arnold Elementary - Weekly ROAR #8 (e-bike safety note, Cypress PD)"
+      },
+      {
+        "url": "https://ki.cypsd.org/fs/resource-manager/view/018bb74e-57e6-4755-9ec9-fc5a4bac66cc",
+        "title": "Clara J. King Elementary - Cougar Connection newsletter (helmet rule)"
+      },
+      {
+        "url": "https://www.cypsd.org/our-district/about-us",
+        "title": "Cypress School District - About Us"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Fountain Valley School District",
+    "district_type": "elementary",
+    "cities": [
+      "Fountain Valley",
+      "Huntington Beach"
+    ],
+    "k8_ebike_ban": false,
+    "ebikes_allowed_grades": "6-8 (grades 3-5 may ride standard bikes only)",
+    "permit_required": null,
+    "course_required": null,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "Partial ban by grade: the Student and Family Handbook lets grades 3-5 ride only standard/manual bikes, and grades 6-8 ride a standard bike or an e-bike with permission discussed between parents and the school. Helmets required, bikes secured in designated areas, no riding on campus; the handbook says e-bike safety protocols are enforced. No permit, sticker or mandatory course found. Training is offered rather than required: FVSD has run e-bike safety events with Huntington Beach PD, Fountain Valley PD, CHOC and Super73, points families to HBPD's program, and Fountain Valley PD (officers trained through VoltVerified) holds its first student-and-parent e-bike training at Fulton Middle School on Jan 9, 2027. Bike safety page links Project 529 Garage registration used by both police departments.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.fvsd.us/apps/pages/Student-Family-Handbook",
+        "title": "FVSD Student and Family Handbook (Bicycles, E-Bikes and Personal Transportation)"
+      },
+      {
+        "url": "https://www.fvsd.us/apps/pages/index.jsp?uREC_ID=3266559&type=d&pREC_ID=2603757",
+        "title": "FVSD Student Bike & E-Bike Safety Guide"
+      },
+      {
+        "url": "https://www.fvsd.us/apps/news/article/2247981?categoryId=1500",
+        "title": "FVSD: E-Bike Safety Education Expands as FVPD Prepares to Host Training at Fulton Middle School"
+      },
+      {
+        "url": "https://www.fvsd.us/apps/news/article/2075158",
+        "title": "FVSD Be in the Know newsletter (e-bike safety event with HBPD, FVPD, CHOC, Super73)"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Fullerton Joint Union High School District",
+    "district_type": "high",
+    "cities": [
+      "Fullerton",
+      "Buena Park",
+      "La Habra"
+    ],
+    "k8_ebike_ban": null,
+    "ebikes_allowed_grades": null,
+    "permit_required": null,
+    "course_required": null,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "No district-wide e-bike permit or course found as of 2026-12-12; grades 9-12 (k8_ebike_ban not applicable). Fullerton Union High 2025-26 handbook: bikes, scooters and skateboards are allowed for getting to and from school; riding them on campus is prohibited; items ridden on campus may be confiscated by campus security, administrators or the school resource officer; violations can bring discipline and citations. Fullerton PD's Traffic Bureau, with UCI's trauma center and Rady Children's, ran e-bike safety training at Fullerton Union High and presentations at Sunny Hills and Troy (2026). The City of Fullerton adopted an e-bike ordinance in May 2026 (city rule).",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.fullertonhigh.org/165990_3",
+        "title": "Fullerton Union High School - 2025/2026 Student Handbook"
+      },
+      {
+        "url": "https://www.instagram.com/p/DfaRFEjPlUa",
+        "title": "Fullerton Police Department (Instagram): e-bike safety training at Fullerton Union High with UCI Trauma Center and Rady's"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Fullerton School District",
+    "district_type": "elementary",
+    "cities": [
+      "Fullerton"
+    ],
+    "k8_ebike_ban": null,
+    "ebikes_allowed_grades": null,
+    "permit_required": null,
+    "course_required": null,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": "BP 3555 'Prohibition of Bicycles, Motorized Bicycles, Skateboards and Roller Skates' (title only; text not retrieved)",
+    "adopted": null,
+    "notes": "No e-bike permit, course or grade rule found as of 2026-12-12. The district's BoardDocs policy index lists BP 3555 (title above), but its text and adoption date could not be read, so its scope (e.g., riding on district property vs. commuting) is unknown. TK-8 district. Separately, the City of Fullerton adopted an e-bike ordinance in May 2026 (city rule, not district).",
+    "confidence": "low",
+    "sources": [
+      {
+        "url": "https://go.boarddocs.com/ca/fullertonsd/Board.nsf/goto?open=&id=D8JP8V6371BF",
+        "title": "Fullerton School District BoardDocs policy index (BP 3555)"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Garden Grove Unified School District",
+    "district_type": "unified",
+    "cities": [
+      "Garden Grove",
+      "Westminster",
+      "Santa Ana",
+      "Stanton",
+      "Fountain Valley",
+      "Anaheim",
+      "Cypress"
+    ],
+    "k8_ebike_ban": null,
+    "ebikes_allowed_grades": null,
+    "permit_required": null,
+    "course_required": null,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "No district-wide e-bike policy found as of 2026-12-12. School-level rules in handbooks (bikes generally, not e-bike specific): Paine Elementary (2025-26) lets only grades 4-6 ride bikes and requires bikes walked and licensed; Crosby Elementary lets grades 4-6 ride with written parent permission and bans motorized vehicles on campus; Bryant Elementary (2025-26) allows bikes with parent permission and bans motorized vehicles on campus (may be confiscated for parent pickup); Garden Park Elementary requires a parent to sign a permission slip in the office; Lake Intermediate (2026-27) and Bell Intermediate ban riding on campus, require helmets and locks, and can revoke bike-rack privileges. The district's Summer 2026 family resources list a Garden Grove PD e-bike safety workshop (optional, not tied to a permit). GGPD provides school resource officers. Garden Grove city officials were studying Huntington Beach's required student course model in March 2026. A GGUSD student died in an e-moto crash in May 2026; the district said it was working to raise awareness.",
+    "confidence": "low",
+    "sources": [
+      {
+        "url": "https://lake.ggusd.us/media/1632/2026-2027-lake-compact-and-handbook-1.pdf",
+        "title": "Lake Intermediate Student-Parent-School Compact and Handbook 2026-27"
+      },
+      {
+        "url": "http://paine.ggusd.us/media/1141/paine-parent-student-handbook_eng_25-26.pdf",
+        "title": "Paine Elementary Parent-Student Handbook 2025-26"
+      },
+      {
+        "url": "https://bryant.ggusd.us/media/1387/2025-2026-bryant-parent-student-handbook.pdf",
+        "title": "Bryant Elementary Parent-Student Handbook 2025-26"
+      },
+      {
+        "url": "http://crosby.ggusd.us/media/1695/2021-2022-crosby-parent-student-handbookenglish.pdf",
+        "title": "Crosby Elementary Parent-Student Handbook 2021-22"
+      },
+      {
+        "url": "https://bell.ggusd.us/media/1693/bell-planner-24-25-final-1.pdf",
+        "title": "Bell Intermediate Planner 2024-25"
+      },
+      {
+        "url": "https://www.ggusd.us/departments/parent-community-outreach/summer-resources-2026",
+        "title": "Summer Resources for Families 2026 - GGUSD"
+      },
+      {
+        "url": "https://voiceofoc.org/2026/03/garden-grove-e-bike-safety",
+        "title": "Huntington Beach's E-Bike Safety Measures Eyed by Garden Grove - Voice of OC"
+      },
+      {
+        "url": "https://abc7.com/amp/post/13-year-old-boy-riding-motorcycle-dies-crashing-garden-grove-police-say/19066690",
+        "title": "Garden Grove e-motorcycle crash - ABC7 (May 8, 2026)"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Huntington Beach City School District",
+    "district_type": "elementary",
+    "cities": [
+      "Huntington Beach"
+    ],
+    "k8_ebike_ban": false,
+    "ebikes_allowed_grades": "6-8 (electric or motorized bikes, scooters and skateboards prohibited on TK-5 elementary campuses)",
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": "HBCSD online bicycle/e-bicycle course and quiz (Canvas, district login; passing score 21), run jointly with Huntington Beach PD. HBPD says its in-person Student eBike Safety Program (parents attend) is required for HB middle schoolers from fall 2026; not yet reflected on district pages.",
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": "Progressive discipline up to and including revocation of e-bike privileges; enforced after Sept 22, 2025 for riders without the course.",
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "Partial ban by grade. District policy language quoted on the middle school pages (number not shown): e-bikes banned on elementary campuses; grades 6-8 must complete a bicycle training program to get a registration sticker authorizing them to ride an e-bike to school, if the bike meets CHP age rules. Applies to regular bikes too. Students must sign for their own sticker in person (no one else may pick it up); administration keeps a database of students who passed, so stickers are tied to a student (numbering not stated). Returning riders keep their sticker but are expected to pass the online quiz again each year. Pages show 2025-26 dates (first day Sept 2, 2025). Optional Project 529 bike registration with HBPD.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://dwyer.hbcsd.us/26233_2",
+        "title": "Dwyer Middle School - Bicycle/E-Bicycle Course"
+      },
+      {
+        "url": "https://sowers.hbcsd.us/26202_2",
+        "title": "Sowers Middle School - Bicycle/E-Bicycle Course"
+      },
+      {
+        "url": "https://www.facebook.com/HBPoliceDept/posts/student-ebike-safety-program-sign-up-now-the-huntington-beach-police-department/940386018385631",
+        "title": "Huntington Beach PD: Student eBike Safety Program sign-up (Mar 2026; required for HB middle and high school students from fall)"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Huntington Beach Union High School District",
+    "district_type": "high",
+    "cities": [
+      "Huntington Beach",
+      "Fountain Valley",
+      "Westminster"
+    ],
+    "k8_ebike_ban": null,
+    "ebikes_allowed_grades": "9-12 with permit (Class 3 restricted to riders 16 and older)",
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": "School-site video and quiz based on Huntington Beach PD material (e.g., Edison High quiz before getting a permit from the supervision office; Ocean View High Canvas course). HBPD says its in-person Student eBike Safety Program (parents attend) is required for HB high schoolers from fall 2026, and its course sticker meets the district's campus requirement; not stated on the district page.",
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "District page: students must apply for a permit at their school site to ride an e-bike to school; permits are available all year. The permit requirement began in 2023-24, launched with Ocean View SD and HB City SD in partnership with HBPD. An undated HB city press release said HBUHSD was reviewing HBPD's police-led course (parents must attend) for district-wide adoption in fall 2025. In March 2026 HBPD said the course would be required for HB middle and high school students from fall 2026. A July 2026 city video says passing students get a certification sticker meeting the district's campus e-bike rules. Whether parent attendance is now a district requirement was not confirmed on district pages. The district page also links Orange County Sheriff bike safety resources.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.hbuhsd.edu/apps/pages/e-bikesafety",
+        "title": "HBUHSD - E-Bike Safety Information"
+      },
+      {
+        "url": "http://www.edisonchargers.com/apps/news",
+        "title": "Edison High School news: E-Bike Permit Quiz (quiz plus permit from Supervision Office)"
+      },
+      {
+        "url": "https://baronnews.com/2024/01/27/hbuhsd-launches-districtwide-e-bike-permit-requirement-for-students",
+        "title": "Baron News: HBUHSD launches districtwide e-bike permit requirement for students (Jan 2024)"
+      },
+      {
+        "url": "https://cms3.revize.com/revize/huntingtonbeachca/E-Bike%20Press%20Release%20FULL.pdf",
+        "title": "City of Huntington Beach press release: police-led student e-bike program; HBUHSD reviewing for fall 2025"
+      },
+      {
+        "url": "https://www.facebook.com/HBPoliceDept/posts/student-ebike-safety-program-sign-up-now-the-huntington-beach-police-department/940386018385631",
+        "title": "Huntington Beach PD: Student eBike Safety Program sign-up (Mar 2026; required for HB middle and high school students from fall)"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=pWHZTURYLHI",
+        "title": "City of Huntington Beach: E-Bike Safety Training Class (Jul 2026)"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Irvine Unified School District",
+    "district_type": "unified",
+    "cities": [
+      "Irvine",
+      "Tustin (part)"
+    ],
+    "k8_ebike_ban": false,
+    "ebikes_allowed_grades": "Middle and high school only; e-bikes and e-scooters are not permitted at elementary schools",
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": "Irvine Police Department in-person E-Vehicle Safety Presentation (IUSD Mandatory E-Vehicle Safety & Registration Program)",
+    "parent_attendance_required": true,
+    "numbered_sticker": null,
+    "consequences": "E-vehicles are not allowed on campus without a valid permit; permits can be revoked for not following the safety protocol. Venado MS applies its progressive discipline policy.",
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "Partial ban: elementary students may ride only regular bikes, and TK-2 may not ride bikes to school at all (2026-27 back-to-school guidance, July 22, 2026). Middle and high schoolers riding e-bikes, e-skateboards or qualifying e-scooters must attend an IPD presentation; parent/guardian attendance is required for middle school students only. After the presentation student and parent fill out a digital attendance verification, then submit a Student e-Vehicle Registration Form at school registration to get a parking permit sticker. Existing permits stay valid unless the student changes schools or the permit was revoked. 2026 presentations ran Aug 13 - Sept 8 at the five high schools. E-scooters not allowed on campus (driver's license required under state law). No board policy number found. IPD also offers its bike safety course to cited juveniles instead of a fine.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://iusd.org/article/back-school-bicycle-e-vehicle-reminders",
+        "title": "Back-to-School Bicycle & E-Vehicle Reminders - IUSD (July 22, 2026)"
+      },
+      {
+        "url": "https://iusd.org/article/2026-2027-mandatory-e-vehicle-safety-registration-program",
+        "title": "2026-2027 Mandatory E-Vehicle Safety & Registration Program - IUSD"
+      },
+      {
+        "url": "https://venado.iusd.org/article/electric-bikes",
+        "title": "Electric Bikes - Venado Middle School"
+      },
+      {
+        "url": "https://www.cityofirvine.org/irvine-police-department/e-bike-safety-irvine",
+        "title": "E-bike Safety in Irvine - City of Irvine"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "La Habra City School District",
+    "district_type": "elementary",
+    "cities": [
+      "La Habra"
+    ],
+    "k8_ebike_ban": null,
+    "ebikes_allowed_grades": null,
+    "permit_required": null,
+    "course_required": null,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "No district-wide e-bike policy found as of 2026-12-12. The 2025-26 Family & Student Handbook covers only bicycles: grade 3 and up may ride bikes to school; helmet and rack lock required; failing either can cost bike-riding privileges; no riding near buildings. E-bikes not mentioned; a 2026-27 handbook was not found. TK-8 district. The City of La Habra has its own electric mobility device ordinance (city rule).",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.lahabraschools.org/for-parents/files/Documents/Parent%20Handbooks/2025-26%20Family%20&%20Student%20Handbook%208.14.25.pdf",
+        "title": "LHCSD 2025-26 Family & Student Handbook (Bicycles, Skateboards, Scooters)"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Laguna Beach Unified School District",
+    "district_type": "unified",
+    "cities": [
+      "Laguna Beach"
+    ],
+    "k8_ebike_ban": false,
+    "ebikes_allowed_grades": null,
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": "Laguna Beach Police Department e-bike training course (classroom presentation, riding-skills check and written exam), or another approved course",
+    "parent_attendance_required": true,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "District notice (Oct 2, 2026): every student who rides an e-bike to campus must complete an approved e-bike safety course and get an e-bike permit; the LBPD course on Oct 11, 2026 at Thurston Middle School required a parent or guardian to be present. Program began at Thurston MS in summer 2022; by June 2023 more than 120 students had completed it and received a campus parking permit (Daily Pilot via GovTech). A City of Laguna Beach post describes the LBPD course as for riders 12 and older; no district grade limit found. No board policy number, sticker details or consequences found.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.lbusd.org/resources/news-archive/individual-news-posts/~board/announcements/post/e-bike-training-course",
+        "title": "E-Bike Training Course - LBUSD (Oct 2, 2026)"
+      },
+      {
+        "url": "https://www.govtech.com/education/k-12/laguna-beach-city-schools-collaborate-on-e-bike-safety",
+        "title": "Laguna Beach City, Schools Collaborate on E-bike Safety - GovTech/Daily Pilot (June 8, 2023)"
+      },
+      {
+        "url": "https://www.facebook.com/lagunabeachgov/posts/-lbpds-e-bike-training-course-is-this-saturday-nov-7-at-thurston-middle-school-8/1568670598627202",
+        "title": "City of Laguna Beach: LBPD's E-Bike Training Course at Thurston Middle School"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Los Alamitos Unified School District",
+    "district_type": "unified",
+    "cities": [
+      "Los Alamitos",
+      "Seal Beach",
+      "Rossmoor (unincorporated)",
+      "Cypress (part)",
+      "Long Beach (part)"
+    ],
+    "k8_ebike_ban": false,
+    "ebikes_allowed_grades": "Middle school (6-8) with Los Alamitos PD course and sticker, no Class 3 at middle schools; high school riders allowed but may not ride on campus",
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": "Los Alamitos Police Department in-person e-bike safety course (held on the middle school campuses, before the school year and at the start of second semester)",
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": "Los Alamitos High: riding bikes/e-bikes/e-scooters on campus is banned; besides discipline the device is confiscated (1st: returned end of day; 2nd: returned only to a parent; 3rd: held to end of semester). Helmet required to store an e-bike on campus.",
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "To park an e-bike at Oak or McAuliffe Middle School, the e-bike needs a Los Alamitos PD registration sticker and the rider must have taken the LAPD course (district 2026 middle school parent presentation). Required at both middle schools since early 2023. City of Los Alamitos says the PD sticker is valid for two years and that the course is required before the district allows e-bike parking on campus. Class 3 e-bikes are not allowed at middle schools (riders must be 16). Whether the sticker is numbered/registered to a student, and whether parents must attend, not confirmed. No board policy number found.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://resources.finalsite.net/images/v1768338725/losalorg/jlto1fsnjtc0hyurvnyq/MS_Parent_Information_Pres_2026.pdf",
+        "title": "Los Alamitos USD Middle School Parent Information Presentation 2026"
+      },
+      {
+        "url": "https://oak.losal.org/students2/e-bikes",
+        "title": "E-Bikes - Oak Middle School"
+      },
+      {
+        "url": "https://mcauliffe.losal.org/students1/e-bikes",
+        "title": "E-Bikes - McAuliffe Middle School"
+      },
+      {
+        "url": "https://lahs.losal.org/our-school/discipline-code",
+        "title": "Discipline Code - Los Alamitos High School"
+      },
+      {
+        "url": "https://cityoflosalamitos.org/634/E-bike-Ordinance",
+        "title": "City of Los Alamitos E-bike Ordinance"
+      },
+      {
+        "url": "https://www.spotlightschools.com/new-e-bike-rules-for-students-at-los-alamitos-usd-middle-schools",
+        "title": "New E-bike rules for students at Los Alamitos USD middle schools - Spotlight Schools"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Lowell Joint School District",
+    "district_type": "elementary",
+    "cities": [
+      "La Habra",
+      "Whittier",
+      "La Habra Heights"
+    ],
+    "k8_ebike_ban": null,
+    "ebikes_allowed_grades": null,
+    "permit_required": null,
+    "course_required": null,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "No district-wide e-bike policy found as of 2026-12-12. TK-8 district straddling LA and Orange counties (La Habra in OC; Whittier and La Habra Heights in LA County), under OCDE oversight; feeds Fullerton Joint Union HSD. Nothing on e-bikes surfaced on the district or Rancho-Starbuck Intermediate sites.",
+    "confidence": "low",
+    "sources": [
+      {
+        "url": "https://www.ljsd.org/30457_1",
+        "title": "Lowell Joint School District - About"
+      },
+      {
+        "url": "https://newsroom.ocde.us/welcome-to-oc-lowell-joint-school-district-will-be-the-first-in-california-to-change-counties",
+        "title": "OCDE Newsroom: Lowell Joint becomes the first school district in California to switch counties"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Magnolia School District",
+    "district_type": "elementary",
+    "cities": [
+      "Anaheim",
+      "Stanton"
+    ],
+    "k8_ebike_ban": null,
+    "ebikes_allowed_grades": null,
+    "permit_required": null,
+    "course_required": null,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "No district-wide e-bike policy found as of 2026-12-12. PK-6 district serving western Anaheim and part of Stanton; feeds Anaheim Union HSD. Nothing on bicycles or e-bikes surfaced on the district site or its parent-student handbook page.",
+    "confidence": "low",
+    "sources": [
+      {
+        "url": "https://www.magnoliasd.org/apps/pages/about",
+        "title": "About the Magnolia School District"
+      },
+      {
+        "url": "https://www.magnoliasd.org/apps/pages/handbook",
+        "title": "Magnolia SD Parent-Student Handbook page"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Newport-Mesa Unified School District",
+    "district_type": "unified",
+    "cities": [
+      "Newport Beach",
+      "Costa Mesa"
+    ],
+    "k8_ebike_ban": true,
+    "ebikes_allowed_grades": "9-12",
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": "CHP online Electric Bicycle Safety and Training Course + CHP quiz taken with the student's NMUSD Google account (middle schoolers take the CHP bicycle course for regular bikes; elementary gets in-school 'Walk 'N Rollers' training)",
+    "parent_attendance_required": false,
+    "numbered_sticker": null,
+    "consequences": "Riding permits may be revoked for breaking the rules (helmets, walking bikes on campus, no charging at school). Bikes parked without a permit may get a warning hanger or be locked by school staff.",
+    "policy_ref": "BP 5142.04 Bicycles and E-Bikes",
+    "adopted": "2026-04-21",
+    "notes": "Effective 2026-27. TK-8 students may not possess or ride e-bikes, e-motos or similar devices on school property, including the campus periphery; e-motos banned for all grades. Grades 7-12 need a permit decal (valid one school year, renewed annually) to park a bike or e-bike; stickers handed out at August registration after the course and quiz. Elementary students need no bike permit. CBS reported parents of high school riders do not have to sign a liability waiver. Vote count: one source says 6-1, KTLA says two trustees voted no. District shares a Costa Mesa PD / Newport Beach PD bike and e-bike safety flyer.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://web.nmusd.us/departments/public-information/news/details/~board/nmusd-news/post/bike-ebike-student-safety-2026-2027",
+        "title": "New Bike Safety Protocols for 2026-27 - NMUSD (June 29, 2026)"
+      },
+      {
+        "url": "https://web.nmusd.us/departments/education-services/student-and-community-services/bike-e-bike-safety",
+        "title": "Bike & E-Bike Safety - NMUSD"
+      },
+      {
+        "url": "https://web.nmusd.us/fs/resource-manager/view/55ce21ae-ccba-4bed-b039-3a40c0030103",
+        "title": "NMUSD Bike Safety Flyer (BP 5142.04)"
+      },
+      {
+        "url": "https://nhhs.nmusd.us/school-news/nhhs-news-details/~board/nmusd-news/post/summer-2026-safety-reminders",
+        "title": "Summer Safety Reminders - Newport Harbor High School"
+      },
+      {
+        "url": "https://www.cbsnews.com/losangeles/news/newport-mesa-unified-school-district-ebike-ban-2027-school-year-middle-elementary-school-orange-county",
+        "title": "Southern California school district bans e-bikes for elementary and middle schoolers - CBS LA (Apr 21, 2026)"
+      },
+      {
+        "url": "https://www.yahoo.com/news/articles/orange-county-school-district-bans-185513846.html",
+        "title": "Orange County school district bans e-bikes for elementary, middle school students - KTLA via Yahoo"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Ocean View School District",
+    "district_type": "elementary",
+    "cities": [
+      "Huntington Beach",
+      "Westminster",
+      "Fountain Valley",
+      "Midway City"
+    ],
+    "k8_ebike_ban": false,
+    "ebikes_allowed_grades": "4-8 with permit (e-bikes not permitted for K-3)",
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": "Online e-bike safety training video plus safety quiz on the OVSD Student Portal, made with Huntington Beach PD; students then get an HBPD-authorized sticker. HBPD says its in-person course is required for HB middle schoolers from fall 2026; not reflected on the OVSD page.",
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": "Students without the HBPD sticker are not authorized to ride e-bikes to school or park in school bike enclosures; staff check enclosures for stickers. No further penalties stated.",
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "Partial ban by grade (K-3). Grades 4-5 need the permit to ride an e-bike (deadline Oct 30). Middle schoolers riding an e-bike or a regular bike need the training, quiz and sticker (deadline Sept 15). The year of the deadlines is not shown on the page. Students show proof of passing to the school office, which checks the score online and hands out the HBPD sticker. Elementary school pages (e.g., Westmont, Lake View, College View) repeat the rule. TK-8 district.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.ovsd.org/families/bikes-and-e-bikes-safety-awareness-information",
+        "title": "OVSD - Bikes and E-Bikes Safety Awareness Information"
+      },
+      {
+        "url": "https://westmont.ovsd.org/families/ebike-permit",
+        "title": "Westmont Elementary - eBike Permit"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Orange Unified School District",
+    "district_type": "unified",
+    "cities": [
+      "Orange",
+      "Villa Park",
+      "Anaheim (part)",
+      "Santa Ana (part)",
+      "Garden Grove (part)"
+    ],
+    "k8_ebike_ban": true,
+    "ebikes_allowed_grades": "9-12; grades 7-8 only during 2026-27 as a transition (parent authorization + training); from 2027-28 8th graders may request a hardship exemption",
+    "permit_required": null,
+    "course_required": true,
+    "course_provider": "2026-27: e-bike safety training offered by the school or a local law enforcement agency, with proof submitted to the school; from 2027-28: the District-adopted e-bike safety training program",
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": "District may suspend or revoke e-bike privileges and any e-bike registration for violations; students using an e-bike or other e-device without authorization may be disciplined and an administrator may temporarily confiscate it.",
+    "policy_ref": "BP 5142.4 E-Bikes and other E-Conveyances (with BP 5142.3 for regular bicycles)",
+    "adopted": null,
+    "notes": "Policy document is marked 'Adopted: 10-26' (October 2026); exact board meeting date not confirmed (board tabled the draft in Sept 2026 and asked for it back in October). Preschool-6: e-bikes and other e-devices banned on district property, including outer campus areas; regular bikes allowed from grade 3. Grades 7-8: banned from 2027-28, with a case-by-case 8th-grade hardship exemption that requires the district training. E-motos, e-scooters and e-boards banned for all grades. Riders must walk e-bikes on district property while wearing a helmet, park in designated areas, and never carry a passenger. In 2026-27 a parent/guardian must authorize the student to bring an e-bike. Policy tells the Superintendent to set regulations on storage, security, permits, education, registration stickers and enforcement; those regulations were not found. Parents accept the risk of e-bike use. District earlier posted that students must complete an e-bike safety class before getting a campus parking permit, in partnership with local law enforcement.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://resources.finalsite.net/images/v1792712033/orangeusdorg/oglpnsskekroxynlnnk4/E-BikeBoardPolicyOct2026FINAL.pdf",
+        "title": "OUSD BP 5142.4 Students: E-Bikes and other E-Conveyances (Adopted 10-26)"
+      },
+      {
+        "url": "https://citizenportal.ai/articles/11797553/california/school-districts/orange-unified-school-district/board-tables-ebike-policy-after-debate-over-safety-training-and-hardship-waivers",
+        "title": "Board tables e-bike policy after debate over safety training and hardship waivers - Citizen Portal (Sept 11, 2026)"
+      },
+      {
+        "url": "https://www.facebook.com/100064501157175/posts/e-bikes-have-become-a-big-part-of-how-students-get-around-we-are-partnering-with/1476643794495645",
+        "title": "Orange Unified School District implements e-bike safety classes - OUSD Facebook"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Placentia-Yorba Linda Unified School District",
+    "district_type": "unified",
+    "cities": [
+      "Placentia",
+      "Yorba Linda",
+      "Anaheim (part)",
+      "Brea (part)",
+      "Fullerton (part)"
+    ],
+    "k8_ebike_ban": null,
+    "ebikes_allowed_grades": null,
+    "permit_required": null,
+    "course_required": null,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "No district-wide e-bike policy found as of 2026-12-12. Only a general bicycle policy: BP 5131.9 Bicycles on Campus (adopted 1968-02-19) says bikes must be licensed/registered with the local agency and locked, principals may add rules and revoke bike privileges; AR 5131.9 recommends only grades 4-12 ride bikes and allows discipline including confiscation with parent pickup. Not e-bike specific. School-level: the Orange County Sheriff's Department gave e-bike safety presentations at Travis Ranch Middle School (Oct 2025). A trustee reported meeting Yorba Linda city staff about the city's new e-bike rules (April 2026 minutes); Yorba Linda's ordinance took effect Nov 6, 2025.",
+    "confidence": "low",
+    "sources": [
+      {
+        "url": "https://bps.pylusd.org/sendfile.aspx?c=5&did=959",
+        "title": "PYLUSD BP 5131.9 Bicycles On Campus"
+      },
+      {
+        "url": "https://bps.pylusd.org/sendfile.aspx?c=5&did=1337",
+        "title": "PYLUSD AR 5131.9 Bicycles On Campus"
+      },
+      {
+        "url": "https://goodnews.pylusd.org?p=34903",
+        "title": "Travis Ranch Middle School Partners with OCSD to Promote E-Bike Safety Awareness"
+      },
+      {
+        "url": "https://www.pylusd.org/ourpages/board-minutes/2026/996%20April%2014_%202026%20Board%20Minutes.pdf",
+        "title": "PYLUSD Board Minutes - April 14, 2026"
+      },
+      {
+        "url": "https://www.yorbalindaca.gov/924/Ride-Ready-Yorba-Linda-Electric-Bicycles",
+        "title": "Ride Ready, Yorba Linda - Electric Bicycles"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Saddleback Valley Unified School District",
+    "district_type": "unified",
+    "cities": [
+      "Mission Viejo",
+      "Lake Forest",
+      "Laguna Hills",
+      "Rancho Santa Margarita",
+      "Laguna Woods",
+      "Trabuco Canyon (unincorporated)"
+    ],
+    "k8_ebike_ban": false,
+    "ebikes_allowed_grades": "All grades with a permit (separate elementary and intermediate/high school assessments)",
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": "SVUSD e-bike safety course video + district online assessment (must score 100%)",
+    "parent_attendance_required": false,
+    "numbered_sticker": null,
+    "consequences": "E-bikes, bikes, scooters or skateboards without a permit, or found to be modified, may be confiscated. Modified devices are not allowed on campus. School staff and School Resource Officers monitor bike racks.",
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "2026-27: every student riding an e-bike, bike, scooter or skateboard to school needs a permit: watch the safety video, pass the assessment at 100%, and turn in a parent/guardian permission slip signed by both parent and student. Permit sticker must be clearly displayed; renewed every year; covers one device only and is not transferable (new device needs a new permit). Helmets mandatory; devices must be walked on school grounds and adjacent sidewalks. Page links CHP e-bike training, OCTA info and an OC Sheriff's Department video. No board policy number found.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.svusd.org/departments/student-support-services/student-services/e-bikes",
+        "title": "E-Bikes, Bikes, and Scooters - SVUSD Student Services"
+      },
+      {
+        "url": "https://www.svusd.org/uploaded/SVUSD_Department_Files/Student_Services/Forms/2026-2027/E-bike_Permission_Slip_26_27.pdf",
+        "title": "SVUSD Parent/Guardian E-bike, Bike, Scooter Permission Slip 2026-27"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Santa Ana Unified School District",
+    "district_type": "unified",
+    "cities": [
+      "Santa Ana",
+      "Irvine (part)",
+      "Tustin (part)",
+      "Costa Mesa (part)",
+      "Newport Beach (part)"
+    ],
+    "k8_ebike_ban": false,
+    "ebikes_allowed_grades": null,
+    "permit_required": null,
+    "course_required": false,
+    "course_provider": null,
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": "BP/AR 5142 Safety (revised; includes e-bike and e-scooter rules)",
+    "adopted": "2026-09-08",
+    "notes": "No e-bike permit or required course found. Revised BP 5142 (Safety) text in the Sept 8, 2026 board minutes: students riding bikes, e-bikes, e-scooters, skateboards or skates must follow laws on speed, age, licensing and equipment and wear a helmet; devices not legal on public roads may be barred from campus; no riding on campus during the school day, devices walked to designated parking; the district may periodically offer safety training (optional, so course_required=false). Minutes show AR 5142 adopted unanimously and BP 5142 moved at the same meeting; the BP vote tally was not visible in the extract. SAUSD has its own school police department (traffic division does safety education). No grade ban found.",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.sausd.us/fs/resource-manager/view/42e530ec-6166-41af-9233-b06368a3d2e0",
+        "title": "SAUSD Regular Board Meeting 09/08/2026 - Meeting Minutes"
+      },
+      {
+        "url": "https://www.sausd.us/departments/school-police/traffic-division",
+        "title": "Traffic Division - Santa Ana Unified School District"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Savanna School District",
+    "district_type": "elementary",
+    "cities": [
+      "Anaheim",
+      "Buena Park",
+      "Cypress",
+      "Stanton"
+    ],
+    "k8_ebike_ban": null,
+    "ebikes_allowed_grades": null,
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": "District bike safety training (hand signals, e-bike safety, obstacle course, braking) that includes registering the bike with Anaheim Police Department",
+    "parent_attendance_required": true,
+    "numbered_sticker": null,
+    "consequences": null,
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "From the district's own social media, only partly readable. A district Facebook post set bike safety training for Monday, Aug 3 (2026), for any student planning to ride a bike, scooter or skateboard to school; students had to come with a parent, and riders should be in grades 4-6 unless the principal arranges otherwise. A district Instagram post says students who finished the course got a 'single rider vehicle license' and may ride approved single rider vehicles to school this year. Which e-bike classes or grades are allowed, and the penalties, were not found. No board policy found. TK-6 district.",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.facebook.com/SavannaSchoolDistrict/posts/bike-safety-training-is-scheduled-for-next-monday-august-3-from-500-600-pm-for-a/1515893643886057",
+        "title": "Savanna School District (Facebook): bike safety training Aug 3, parent must accompany, grades 4-6"
+      },
+      {
+        "url": "https://www.instagram.com/p/Db1fPOPjRjq",
+        "title": "Savanna School District (Instagram): students received 'single rider vehicle license'"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Tustin Unified School District",
+    "district_type": "unified",
+    "cities": [
+      "Tustin",
+      "Irvine (part)",
+      "Santa Ana (part)",
+      "North Tustin (unincorporated)"
+    ],
+    "k8_ebike_ban": false,
+    "ebikes_allowed_grades": "Middle and high school with permit (permit required at all TUSD schools, including K-8 campuses)",
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": "TUSD E-Vehicle Safety Presentation with local law enforcement (Tustin PD; Irvine PD registration offered for some schools)",
+    "parent_attendance_required": true,
+    "numbered_sticker": null,
+    "consequences": "Loss of parking/bike-rack privileges for reckless riding, speeding, riding inside gates, riding doubles, wheelies, transferring permits or giving rides without permission.",
+    "policy_ref": null,
+    "adopted": null,
+    "notes": "Since August 2024 all TUSD schools require an E-Vehicle permit (e-bikes and e-scooters). Student and parent/guardian attend the safety presentation; student then buys a $5 permit on campus, displayed visibly on the e-vehicle; Foothill HS confirms for 2026-27. Hewes MS: TUSD e-bike class + permit, helmets, no riding on sidewalks, parking lot or inside gates. Tustin PD says it partners with TUSD so all middle and high school e-bike riders attend the presentation and get a permit. No board policy number found.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://orchardhills.tustin.k12.ca.us/students/e-vehicle-permits-for-campus",
+        "title": "E-Vehicle Permits for Campus - Orchard Hills School"
+      },
+      {
+        "url": "https://hewes.tustin.k12.ca.us/about-us/about-school",
+        "title": "About Our School - Hewes Middle School"
+      },
+      {
+        "url": "https://foothill.tustin.k12.ca.us/students/student-resources/ev-permit",
+        "title": "EV Permit - Foothill High School"
+      },
+      {
+        "url": "https://pioneer.tustin.k12.ca.us/families-community/safety",
+        "title": "Safety - Pioneer Middle School"
+      },
+      {
+        "url": "https://www.tustinca.org/1516/E-Bike-Safety",
+        "title": "E-Bike Safety - City of Tustin"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  },
+  {
+    "district": "Westminster School District",
+    "district_type": "elementary",
+    "cities": [
+      "Westminster",
+      "Garden Grove",
+      "Huntington Beach",
+      "Midway City"
+    ],
+    "k8_ebike_ban": false,
+    "ebikes_allowed_grades": "All grades with a district permit (district notes riders under 16 cannot use Class 3)",
+    "permit_required": true,
+    "course_required": true,
+    "course_provider": "PedalAce online e-bike course (about 2 hours; district discount code); district-run in-person training if a student cannot complete it online",
+    "parent_attendance_required": null,
+    "numbered_sticker": null,
+    "consequences": "Vehicles without a valid permit may be locked up or held until a parent/guardian picks them up; permits can be revoked for rule violations, unsafe use, or moving the sticker to another vehicle; riding to or from school without a helmet can bring discipline, including loss of campus parking.",
+    "policy_ref": "District 'Electric Single Rider Vehicle (E-Bike) Policy' (no board policy number shown)",
+    "adopted": null,
+    "notes": "Covers all electric single rider vehicles (e-bikes, e-scooters). Required from the first day of 2026-27 (Aug 26, 2026). Process: finish PedalAce, email the certificate with student ID, school and the vehicle's make/model/color; a personalized permit sticker is ready at the school office within three business days. The permit is valid only for the named student and vehicle and only for the current school year, so it is renewed yearly (even if the course was done last year). Sticker numbering not stated. Links OC Sheriff e-bike safety resources; Stacey Middle School (in Huntington Beach) also points families to reporting unsafe riding to HBPD via the MyHB app. TK-8 district.",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.wsdk8.us/departments/business-services/safety/e-bike-safety",
+        "title": "Westminster School District - E-Bike Safety (Electric Single Rider Vehicle Policy)"
+      },
+      {
+        "url": "https://stacey.wsdk8.us/resources/ebike-course",
+        "title": "Helen Stacey Middle School - E-Bike Course/Sticker/Reporting"
+      }
+    ],
+    "last_checked": "2026-12-12"
+  }
+]

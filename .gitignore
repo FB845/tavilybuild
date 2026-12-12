@@ -8,3 +8,6 @@ __pycache__/
 
 # Big downloads (e.g. state crash CSVs) stay local; commit only the small processed files
 data/raw/
+
+# Student-linked data (sticker numbers) never leaves the district: see docs/DATA.md
+district_only/

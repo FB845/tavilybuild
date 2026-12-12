@@ -1,0 +1,1081 @@
+[
+  {
+    "id": "inc-0001",
+    "kind": "crash",
+    "date": "2025-01-14",
+    "place_text": "State College Blvd near Avocado St (west sidewalk, southbound from Lambert Rd), Brea",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Brea",
+    "vehicle": "ebike",
+    "severity": "injury",
+    "minor_involved": true,
+    "near_school": null,
+    "summary": "Two high school students on one single-rider e-bike sped down the sidewalk mid-afternoon, clipped a tree and hit a brick wall; both seriously hurt, no helmets.",
+    "sources": [
+      {
+        "url": "https://www.cityofbrea.gov/DocumentCenter/View/17583/Press-Release-1-14-2025-E-Bike-Collision",
+        "title": "Brea Police Department press release: Injury Traffic Collision Involving E-Bike",
+        "published": "2025-01-16"
+      },
+      {
+        "url": "https://patch.com/california/orange-county/e-bike-crash-critically-hospitalizes-2-teens-oc",
+        "title": "E-Bike Crash Critically Hospitalizes 2 Teens In OC",
+        "published": "2025-01-16"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0002",
+    "kind": "crash",
+    "date": "2025-01-19",
+    "place_text": "Newport Ave and La Loma Dr, North Tustin (unincorporated)",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "North Tustin",
+    "vehicle": "ebike",
+    "severity": "injury",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "E-bike rider struck by a sedan just after midnight and taken to a trauma center; driver stayed at scene.",
+    "sources": [
+      {
+        "url": "https://countynews.tv/north-tustin-e-bike-rider-injured-in-crash",
+        "title": "North Tustin: E-Bike Rider Injured In Traffic Collision",
+        "published": "2025-01-19"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "inc-0003",
+    "kind": "policy_event",
+    "date": "2025-02-11",
+    "place_text": "Buena Park City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Buena Park",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council unanimously updated e-bike rules: 28 mph citywide limit and adults must ride in the street; riders 18 and under may still use sidewalks.",
+    "sources": [
+      {
+        "url": "https://voiceofoc.org/2025/02/orange-countys-latest-wave-of-e-bike-crackdowns",
+        "title": "Orange County's Latest Wave of E-Bike Crackdowns (Voice of OC)",
+        "published": "2025-02-24"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0004",
+    "kind": "policy_event",
+    "date": "2025-03-11",
+    "place_text": "Orange City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Orange",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council unanimously approved an e-bike ordinance: helmets for riders under 18 and 5 mph on sidewalks when pedestrians are present (source cites both 'last Tuesday' and a March 12 meeting).",
+    "sources": [
+      {
+        "url": "https://voiceofoc.org/2025/03/more-e-bike-crackdowns-come-to-orange-county",
+        "title": "More E-bike Crackdowns Come to Orange County (Voice of OC)",
+        "published": "2025-03-17"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "inc-0005",
+    "kind": "policy_event",
+    "date": "2025-04-08",
+    "place_text": "Laguna Beach City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Laguna Beach",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council adopted Municipal Code Chapter 10.16 on e-bikes and electric devices: unsafe-riding rules, helmets under 18, citations to minors and/or parents, impound; effective May 8, 2025 (adoption date from city agenda post).",
+    "sources": [
+      {
+        "url": "https://www.electriccyclery.com/new-laguna-beach-e-bike-laws-target-reckless-riders",
+        "title": "Laguna Beach Laws Target Reckless Riders",
+        "published": "2025-03-29"
+      },
+      {
+        "url": "https://www.facebook.com/lagunabeachgov/posts/agenda-in-brief-what-you-need-to-know-april-8-2025-council-agendadear-laguna-bea/1078281974332736",
+        "title": "City of Laguna Beach: Agenda in Brief (April 8, 2025 Council Agenda)",
+        "published": "2025-04-07"
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "inc-0006",
+    "kind": "crash",
+    "date": "2025-07-20",
+    "place_text": "Via Lomas De Yorba West and La Palma Ave, Yorba Linda",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Yorba Linda",
+    "vehicle": "emoto",
+    "severity": "injury",
+    "minor_involved": true,
+    "near_school": null,
+    "summary": "Minor on an illegally modified e-moto ran a red light into oncoming traffic and was hit by a car; skull fracture and other serious injuries. A parent was later charged.",
+    "sources": [
+      {
+        "url": "https://ocdistrictattorney.gov/press/yorba-linda-father-charged-with-felony-child-endangerment-and-abuse-contributing-to-delinquency-of-a-minor-after-12-year-old-son-was-critically-injured-while-illegally-riding-e-motorcycle-he-helped-h",
+        "title": "OC District Attorney press release: Yorba Linda father charged after son critically injured on e-motorcycle",
+        "published": "2026-03-03"
+      },
+      {
+        "url": "https://www.nbclosangeles.com/news/local/oc-father-faces-child-endangerment-charges-after-teens-60-mph-e-bike-crash-da/3857149",
+        "title": "OC father faces child endangerment charges after teen's 60 mph e-bike crash: DA (NBC Los Angeles)",
+        "published": "2026-03-04"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0007",
+    "kind": "crash",
+    "date": "2025-08-02",
+    "place_text": "Pacific Coast Hwy and Seapoint St, Huntington Beach",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Huntington Beach",
+    "vehicle": "ebike",
+    "severity": "fatal",
+    "minor_involved": false,
+    "near_school": null,
+    "summary": "Adult e-bike rider holding onto a moving pickup on PCH at night collided with it when the truck lost control; rider died.",
+    "sources": [
+      {
+        "url": "https://patch.com/california/orange-county/rising-surf-star-grandson-famed-master-shaper-killed-oc-e-bike-crash",
+        "title": "Fatal e-bike crash on PCH, Huntington Beach (Patch)",
+        "published": "2025-08-06"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "inc-0008",
+    "kind": "policy_event",
+    "date": "2025-08-05",
+    "place_text": "La Palma City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "La Palma",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council unanimously banned e-bikes on sidewalks and public facilities (athletic fields, equestrian and recreational trails) and set a 28 mph citywide e-bike limit.",
+    "sources": [
+      {
+        "url": "https://voiceofoc.org/2025/08/cracking-down-e-bikes-orange-countys-battle-for-safer-roads",
+        "title": "Cracking Down E-bikes: Orange County's Battle for Safer Roads (Voice of OC)",
+        "published": "2025-08-19"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0009",
+    "kind": "policy_event",
+    "date": "2025-08-19",
+    "place_text": "Yorba Linda City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Yorba Linda",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council unanimously approved an e-bike ordinance: 10 mph on trails, 25 mph on streets, helmets under 18, no wheelies, fines escalating to a misdemeanor (date inferred from 'this week').",
+    "sources": [
+      {
+        "url": "https://voiceofoc.org/2025/08/yorba-linda-joins-ocs-growing-e-bike-crackdown",
+        "title": "Yorba Linda Joins OC's Growing E-bike Crackdown (Voice of OC)",
+        "published": "2025-08-21"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "inc-0010",
+    "kind": "crash",
+    "date": "2025-09-09",
+    "place_text": "Lewis St and El Prado Ave, Orange",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Orange",
+    "vehicle": "ebike",
+    "severity": "injury",
+    "minor_involved": false,
+    "near_school": null,
+    "summary": "Adult e-bike rider without a helmet critically injured after being struck by a vehicle in the evening; driver stayed at scene.",
+    "sources": [
+      {
+        "url": "https://newsantaana.com/an-e-bike-rider-was-critically-injured-after-a-vehicle-struck-him-in-orange",
+        "title": "An e-bike rider was critically injured after a vehicle struck him, in Orange (New Santa Ana)",
+        "published": "2025-09-10"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0011",
+    "kind": "policy_event",
+    "date": "2025-09-16",
+    "place_text": "Huntington Beach City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Huntington Beach",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": true,
+    "summary": "Council unanimously asked the police chief for recommendations to tighten e-bike rules, including limiting e-bikes to streets or bike lanes in areas like schools and churches.",
+    "sources": [
+      {
+        "url": "https://voiceofoc.org/2025/09/huntington-beach-e-bike-rules",
+        "title": "E-Bike Safety Concerns Prompt Huntington Beach Action (Voice of OC)",
+        "published": "2025-09-17"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0012",
+    "kind": "crash",
+    "date": "2025-09-23",
+    "place_text": "Superior Ave and Nice Ln, Newport Beach",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Newport Beach",
+    "vehicle": "emoto",
+    "severity": "fatal",
+    "minor_involved": true,
+    "near_school": null,
+    "summary": "Minor crashed while riding an e-motorcycle around 6 p.m. and died in hospital three days later.",
+    "sources": [
+      {
+        "url": "https://mynewsla.com/crime/2025/09/29/boy-e-motorcycle-crash-in-newport-beach-dies-from-his-injuries",
+        "title": "Boy Dies From Injuries Sustained in E-Bike Crash (MyNewsLA)",
+        "published": "2025-09-29"
+      },
+      {
+        "url": "https://mynewsla.com/crime/2025/09/29/teen-dies-in-e-bike-crash-in-newport-beach",
+        "title": "Teen Dies in E-Bike Crash in Newport Beach (MyNewsLA)",
+        "published": "2025-09-29"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0013",
+    "kind": "crash",
+    "date": "2025-09-27",
+    "place_text": "Associated Rd and Yorba Linda Blvd, Fullerton",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Fullerton",
+    "vehicle": "scooter",
+    "severity": "fatal",
+    "minor_involved": false,
+    "near_school": null,
+    "summary": "Two college students riding e-scooters in a traffic lane were struck by a box truck in the same lane; one died six weeks later.",
+    "sources": [
+      {
+        "url": "https://ktla.com/news/california/cal-state-fullerton-soccer-player-dies-from-injuries-weeks-after-e-scooter-crash",
+        "title": "Fullerton e-scooter crash: victim dies weeks later (KTLA)",
+        "published": null
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0014",
+    "kind": "policy_event",
+    "date": "2025-10-14",
+    "place_text": "Newport Beach Elementary School playground, Newport Beach",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "landmark",
+    "city": "Newport Beach",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": true,
+    "summary": "Council unanimously adopted an ordinance banning e-bike use at the Newport Beach Elementary School playground and agreed to take up stricter citywide rules.",
+    "sources": [
+      {
+        "url": "https://voiceofoc.org/2025/10/e-bike-regulations-stanton-newport",
+        "title": "More Orange County Cities Eye Reckless E-Bike Riding (Voice of OC)",
+        "published": "2025-10-16"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0015",
+    "kind": "policy_event",
+    "date": "2025-10-28",
+    "place_text": "Stanton City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Stanton",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Final approval of an e-bike ordinance (first passed unanimously Oct 14) listing 21 unsafe acts incl. wheelies, riding against traffic, no helmet under 18, over 5 mph on sidewalks.",
+    "sources": [
+      {
+        "url": "https://orangecountytribune.com/2025/10/29/e-bike-ordinance-approved",
+        "title": "E-bike ordinance approved (Orange County Tribune)",
+        "published": "2025-10-29"
+      },
+      {
+        "url": "https://voiceofoc.org/2025/10/e-bike-regulations-stanton-newport",
+        "title": "More Orange County Cities Eye Reckless E-Bike Riding (Voice of OC)",
+        "published": "2025-10-16"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0016",
+    "kind": "policy_event",
+    "date": "2025-11-04",
+    "place_text": "Newport Beach City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Newport Beach",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council unanimously approved e-bike rules: unsafe-riding violations, helmets under 18, added penalties for minors, impound with release to an adult; effective January 2026.",
+    "sources": [
+      {
+        "url": "https://www.newportbeachindy.com/newport-beach-city-council-unanimously-approves-amending-municipal-code-to-enhance-enforcement-of-bicycle-and-e-bike-regulations",
+        "title": "Newport Beach City Council Unanimously Approves Amending Municipal Code to Enhance Enforcement of Bicycle and E-Bike Regulations",
+        "published": "2025-11-23"
+      },
+      {
+        "url": "https://voiceofoc.org/2025/12/more-orange-county-cities-grapple-with-e-bike-regulations-youth-safety",
+        "title": "More Orange County Cities Grapple With E-bike Regulations, Youth Safety (Voice of OC)",
+        "published": "2025-12-03"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0017",
+    "kind": "policy_event",
+    "date": "2025-11-12",
+    "place_text": "Irvine City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Irvine",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council unanimously directed staff to bring back options for regulating e-bikes within state law.",
+    "sources": [
+      {
+        "url": "https://voiceofoc.org/2025/12/more-orange-county-cities-grapple-with-e-bike-regulations-youth-safety",
+        "title": "More Orange County Cities Grapple With E-bike Regulations, Youth Safety (Voice of OC)",
+        "published": "2025-12-03"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0018",
+    "kind": "crash",
+    "date": "2025-11-23",
+    "place_text": "N Topeka St and E North St, Anaheim",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Anaheim",
+    "vehicle": "ebike",
+    "severity": "injury",
+    "minor_involved": true,
+    "near_school": null,
+    "summary": "Minor on an e-bike hit by a hit-and-run driver around 8:45 p.m.; concussion and broken leg. Driver later arrested.",
+    "sources": [
+      {
+        "url": "https://www.cbsnews.com/losangeles/news/anaheim-hit-and-run-12-year-old-boy-e-bike",
+        "title": "Anaheim hit-and-run suspect arrested after crashing into 12-year-old boy on e-bike (CBS LA)",
+        "published": "2025-11-28"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0019",
+    "kind": "policy_event",
+    "date": "2026-01-27",
+    "place_text": "Irvine City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Irvine",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council voted 6-1 to introduce e-bike rules: ban on speed modifications, sidewalk and trail speed limits, impound, and fines for parents (date inferred from 'last week').",
+    "sources": [
+      {
+        "url": "https://voiceofoc.org/2026/02/irvine-cracks-down-on-reckless-e-bike-riding-parents-to-be-held-accountable",
+        "title": "Irvine Cracks Down on Reckless E-bike Riding, Parents to be Held Accountable (Voice of OC)",
+        "published": "2026-02-02"
+      },
+      {
+        "url": "https://kfiam640.iheart.com/content/2026-02-02-irvine-crac-down-on-reckless-e-bike-riding-making-parents-responsible",
+        "title": "Irvine Cracks Down on Reckless E-Bike Riding, Making Parents Responsible (KFI AM 640)",
+        "published": "2026-02-02"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "inc-0020",
+    "kind": "policy_event",
+    "date": "2026-02-17",
+    "place_text": "Fullerton City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Fullerton",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council unanimously adopted Ordinance 3354 (introduced Feb 3 on a 4-1 vote): bans unsafe riding and stunts, 5 mph on sidewalks, 15 mph on paved trails; also covers e-scooters.",
+    "sources": [
+      {
+        "url": "https://fullertonobserver.com/2026/02/28/fullerton-city-council-approves-new-zoning-and-electric-transportation-regulations",
+        "title": "Fullerton City Council Approves New Zoning and Electric Transportation Regulations (Fullerton Observer)",
+        "published": "2026-02-28"
+      },
+      {
+        "url": "https://voiceofoc.org/2026/02/orange-county-e-bike-regulations",
+        "title": "Fullerton City Council Cracks Down on Reckless E-Bike Use (Voice of OC)",
+        "published": "2026-02-04"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0021",
+    "kind": "enforcement",
+    "date": "2026-02-24",
+    "place_text": "Areas around schools, Newport Beach",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Newport Beach",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": true,
+    "near_school": true,
+    "summary": "One-day e-bike operation around schools: 46 riders stopped, 37 administrative and 14 vehicle-code citations, 12 warnings, 3 e-bikes impounded, 2 teens on e-motos arrested after evading.",
+    "sources": [
+      {
+        "url": "https://www.nbclosangeles.com/news/local/oc-father-faces-child-endangerment-charges-after-teens-60-mph-e-bike-crash-da/3857149",
+        "title": "OC father faces child endangerment charges after teen's 60 mph e-bike crash: DA (NBC Los Angeles)",
+        "published": "2026-03-04"
+      },
+      {
+        "url": "https://www.instagram.com/p/DVbYrx-ERgv",
+        "title": "Newport Beach Police Department post: February 24 targeted e-bike enforcement",
+        "published": null
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "inc-0022",
+    "kind": "crash",
+    "date": "2026-03-12",
+    "place_text": "Main St and Ocean Ave (Old Town entrance), Seal Beach",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Seal Beach",
+    "vehicle": "emoto",
+    "severity": "injury",
+    "minor_involved": true,
+    "near_school": null,
+    "summary": "Juvenile on a Surron-type e-moto struck an older pedestrian in the crosswalk around 5:30 p.m.; major injuries. Neighbors describe teens weaving and doing wheelies here.",
+    "sources": [
+      {
+        "url": "https://www.nbclosangeles.com/news/local/elderly-pedestrian-hurt-in-teen-electric-motorcyle-crash-seal-beach/3861228",
+        "title": "Elderly pedestrian hospitalized in crash with teen riding electric motorcycle (NBC Los Angeles)",
+        "published": "2026-03-13"
+      },
+      {
+        "url": "https://abc7.com/post/seal-beach-woman-struck-teen-motorcycle-advocates-safety-accountability/19546113",
+        "title": "Seal Beach woman struck by teen on e-motorcycle advocates for safety and accountability (ABC7)",
+        "published": "2026-07-20"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0023",
+    "kind": "crash",
+    "date": "2026-04-16",
+    "place_text": "Toledo Way and Ridge Route Dr, near El Toro High School, Lake Forest",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Lake Forest",
+    "vehicle": "emoto",
+    "severity": "fatal",
+    "minor_involved": true,
+    "near_school": true,
+    "summary": "Minor doing wheelies on an e-moto struck an older pedestrian near a high school just before 4 p.m. and fled; the pedestrian later died. A parent was charged.",
+    "sources": [
+      {
+        "url": "https://ktla.com/news/orange-county/o-c-mom-charged-after-teen-on-e-motorcycle-critically-injures-veteran",
+        "title": "Orange County mom charged after teen on e-motorcycle critically injures veteran (KTLA)",
+        "published": "2026-04-22"
+      },
+      {
+        "url": "https://ktla.com/news/orange-county/huntington-beach-e-bike-crackdown/amp",
+        "title": "Southern California city's crackdown on e-bikes, e-motorcycles results in dozens of citations (KTLA)",
+        "published": "2026-05-11"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0025",
+    "kind": "policy_event",
+    "date": "2026-04-21",
+    "place_text": "Newport-Mesa Unified School District Board of Education",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Costa Mesa",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": true,
+    "summary": "School board banned e-bikes at all elementary and middle school campuses from 2026-27; high schoolers need a safety course and parking sticker. First OC district to do so.",
+    "sources": [
+      {
+        "url": "https://www.cbsnews.com/losangeles/news/newport-mesa-unified-school-district-ebike-ban-2027-school-year-middle-elementary-school-orange-county",
+        "title": "Southern California school district bans e-bikes for elementary and middle schoolers (CBS LA)",
+        "published": "2026-04-21"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0026",
+    "kind": "crash",
+    "date": "2026-05-07",
+    "place_text": "Magnolia St near Larson Ave, Garden Grove",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Garden Grove",
+    "vehicle": "emoto",
+    "severity": "fatal",
+    "minor_involved": true,
+    "near_school": null,
+    "summary": "Minor riding an e-moto at about 35 mph around 9:50 p.m. lost control, hit the center median and died.",
+    "sources": [
+      {
+        "url": "https://www.cbsnews.com/losangeles/news/13-year-old-boy-garden-grove-e-motorcycle-fatal-crash-orange-county",
+        "title": "13-year-old boy in Orange County dies after losing control of e-motorcycle (CBS LA)",
+        "published": "2026-05-08"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0027",
+    "kind": "enforcement",
+    "date": "2026-05-08",
+    "place_text": "Beach bike path, boardwalk, parks and school zones, Huntington Beach",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Huntington Beach",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": true,
+    "near_school": true,
+    "summary": "Directed e-bike/e-moto operation: 105 contacts, 32 e-bike, 12 vehicle-code, 3 civil and 2 e-moto citations, 29 referrals to the student rider course, 55 warnings, 1 impound.",
+    "sources": [
+      {
+        "url": "https://www.instagram.com/p/DYN23LNH--E",
+        "title": "Huntington Beach Police Department post: May 8 directed e-bike enforcement operation",
+        "published": null
+      },
+      {
+        "url": "https://ktla.com/news/orange-county/huntington-beach-e-bike-crackdown/amp",
+        "title": "Southern California city's crackdown on e-bikes, e-motorcycles results in dozens of citations (KTLA)",
+        "published": "2026-05-11"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0028",
+    "kind": "enforcement",
+    "date": "2026-05-16",
+    "place_text": "Coastal Orange County, Laguna Beach-led multi-agency operation",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Laguna Beach",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Multi-agency traffic operation targeting speeding, loud exhaust and e-bike/e-moto violations cited 3 e-bike riders (119 vehicles stopped overall).",
+    "sources": [
+      {
+        "url": "https://www.lagunabeachcity.net/Home/Components/News/News/1525/13",
+        "title": "Laguna Beach Police Department Leads Multi-Agency Taskforce Operation to Target Speeding, Loud Exhaust and Electric Bicycle Violations",
+        "published": "2026-05-18"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0029",
+    "kind": "policy_event",
+    "date": "2026-05-19",
+    "place_text": "Huntington Beach City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Huntington Beach",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council voted 7-0 to form an ad hoc committee on juvenile e-bike safety and enforcement, due to report back within 90 days.",
+    "sources": [
+      {
+        "url": "https://orangecountytribune.com/2026/05/20/e-bike-safety-panel-okd",
+        "title": "E-bike safety panel OK'd (Orange County Tribune)",
+        "published": "2026-05-20"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0030",
+    "kind": "complaint",
+    "date": "2026-06-07",
+    "place_text": "Walmart store, Foothill Ranch, Lake Forest",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "landmark",
+    "city": "Lake Forest",
+    "vehicle": "ebike",
+    "severity": "near_miss",
+    "minor_involved": true,
+    "near_school": null,
+    "summary": "Group of young teens rode e-bikes through store aisles, narrowly missing shoppers; gone before deputies arrived, no charges.",
+    "sources": [
+      {
+        "url": "https://ktla.com/news/california/tustin-ebike-rules-enforcement",
+        "title": "Orange County city cracks down on e-bike violations (KTLA)",
+        "published": "2026-06-19"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "inc-0031",
+    "kind": "policy_event",
+    "date": "2026-06-19",
+    "place_text": "City of Tustin",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Tustin",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "New e-bike ordinance took effect and police began enforcing it: no riding against traffic, 10 mph on sidewalks and parks, 5 mph on sidewalks near schools when children are present (council adoption date not given).",
+    "sources": [
+      {
+        "url": "https://ktla.com/news/california/tustin-ebike-rules-enforcement",
+        "title": "Orange County city cracks down on e-bike violations (KTLA)",
+        "published": "2026-06-19"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "inc-0032",
+    "kind": "policy_event",
+    "date": "2026-06-30",
+    "place_text": "Placentia City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Placentia",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council voted unanimously at a special meeting to ban stunts and wheelies, allow impound of devices ridden dangerously by minors, fine parents, and set 10 mph in school zones; second vote pending.",
+    "sources": [
+      {
+        "url": "https://voiceofoc.org/2026/07/orange-countys-growing-e-bike-crackdown-continues-targeting-parents",
+        "title": "Orange County's Growing E-bike Crackdown Continues Targeting Parents (Voice of OC)",
+        "published": "2026-07-02"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0033",
+    "kind": "crash",
+    "date": "2026-07-13",
+    "place_text": "Orangethorpe Ave and Basque Ave, Fullerton",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Fullerton",
+    "vehicle": "ebike",
+    "severity": "injury",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "E-bike, possibly an off-road type, struck an SUV around 9 p.m.; rider seriously hurt, two SUV occupants with minor injuries (date inferred from report).",
+    "sources": [
+      {
+        "url": "https://www.nbclosangeles.com/news/local/e-bike-crashes-suv-fullerton/3917149",
+        "title": "E-bike crashes into SUV in Fullerton (NBC Los Angeles)",
+        "published": "2026-07-14"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "inc-0034",
+    "kind": "crash",
+    "date": "2026-07-21",
+    "place_text": "Warner Ave and Plaza Ln, Huntington Beach",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Huntington Beach",
+    "vehicle": "ebike",
+    "severity": "fatal",
+    "minor_involved": false,
+    "near_school": null,
+    "summary": "Adult e-bike rider heading west on Warner Ave lost control and went down around 12:30 p.m.; died five days later.",
+    "sources": [
+      {
+        "url": "https://www.yahoo.com/news/us/articles/e-biker-21-dies-5-204239678.html",
+        "title": "E-biker, 21, dies 5 days after Huntington Beach crash (KTLA via Yahoo)",
+        "published": "2026-07-27"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0035",
+    "kind": "crash",
+    "date": "2026-08-11",
+    "place_text": "N Santiago St and Santa Ana Blvd, Santa Ana",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Santa Ana",
+    "vehicle": "ebike",
+    "severity": "fatal",
+    "minor_involved": false,
+    "near_school": null,
+    "summary": "Adult e-bike rider struck by a car around 6 p.m. and died in hospital; driver stayed at scene.",
+    "sources": [
+      {
+        "url": "https://www.cbsnews.com/losangeles/news/santa-ana-deadly-e-bicycle-crash-santiago-street",
+        "title": "Deadly Orange County crash involving man on e-bike under investigation (CBS LA)",
+        "published": "2026-08-11"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0036",
+    "kind": "policy_event",
+    "date": "2026-08-18",
+    "place_text": "Brea City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Brea",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council unanimously doubled e-bike ordinance fines, citing rising violations despite school safety classes; parents pay fines for minors, with a diversion course option.",
+    "sources": [
+      {
+        "url": "https://voiceofoc.org/2026/08/brea-doubles-e-bike-fines",
+        "title": "Brea Doubles E-Bike Fines (Voice of OC)",
+        "published": null
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0037",
+    "kind": "crash",
+    "date": "2026-08-27",
+    "place_text": "Talbert Ave and Second St, Fountain Valley",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Fountain Valley",
+    "vehicle": "emoto",
+    "severity": "injury",
+    "minor_involved": true,
+    "near_school": null,
+    "summary": "Minor riding an e-moto in the bike lane collided with a car turning onto Second St around 12:45 p.m.; critical but stable.",
+    "sources": [
+      {
+        "url": "https://www.cbsnews.com/losangeles/news/fountain-valley-e-motorcycle-crash-talbert-avenue-second-street-orange-county-e-bike",
+        "title": "Orange County teenager seriously injured while illegally riding e-motorcycle, police say (CBS LA)",
+        "published": "2026-08-29"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0038",
+    "kind": "complaint",
+    "date": "2026-08-27",
+    "place_text": "Residential streets near Ensign Intermediate School and John Wayne Park bike racks, Newport Beach",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "landmark",
+    "city": "Newport Beach",
+    "vehicle": "ebike",
+    "severity": "nuisance",
+    "minor_involved": true,
+    "near_school": true,
+    "summary": "After the K-8 campus ban, students park e-bikes in clumps on nearby streets; neighbors complain, the city posted no-parking signs, and police detained and ticketed students for street parking.",
+    "sources": [
+      {
+        "url": "https://www.cbsnews.com/losangeles/news/newport-beach-residents-frustrated-by-e-bikes-parked-in-front-of-their-homes",
+        "title": "Newport Beach residents frustrated by e-bikes parked in front of their homes (CBS LA)",
+        "published": "2026-08-27"
+      },
+      {
+        "url": "https://laist.com/news/orange-county-e-bikes-bicycles-teens-students-school-district-bans-safety",
+        "title": "E-bikes are Orange County teens' ticket to independence. But are they too dangerous? (LAist)",
+        "published": "2026-09-29"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0039",
+    "kind": "policy_event",
+    "date": "2026-09-22",
+    "place_text": "Buena Park City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Buena Park",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council directed staff to draft an ordinance allowing sidewalk riding at up to 10 mph with pedestrians given right of way.",
+    "sources": [
+      {
+        "url": "https://voiceofoc.org/2026/09/buena-park-reconsiders-e-bike-sidewalk-ban",
+        "title": "Buena Park Reconsiders E-bike Sidewalk Ban (Voice of OC)",
+        "published": null
+      },
+      {
+        "url": "https://councilbrief.com/buena-park/2026-09-22",
+        "title": "Buena Park City Council, September 22, 2026 (Council Brief agenda summary)",
+        "published": "2026-09-22"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0040",
+    "kind": "crash",
+    "date": "2026-10-17",
+    "place_text": "Warner Ave bike lane east of Brightwater Dr, Huntington Beach",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Huntington Beach",
+    "vehicle": "ebike",
+    "severity": "fatal",
+    "minor_involved": false,
+    "near_school": null,
+    "summary": "Adult e-bike rider riding east in the bike lane struck a raised curb around 4:30 p.m. and fell; died in hospital.",
+    "sources": [
+      {
+        "url": "https://hk.news.yahoo.com/articles/woman-riding-e-bike-dies-200243970.html",
+        "title": "Woman riding e-bike dies in Huntington Beach after crashing into street curb (LA Times via Yahoo)",
+        "published": null
+      },
+      {
+        "url": "https://bikinginla.com/2026/10/20/62-year-old-woman-dies-after-solo-huntington-beach-ebike-crash-saturday-city-recently-named-cas-most-dangerous-city-for-bicyclists",
+        "title": "62-year old woman dies after solo Huntington Beach ebike crash Saturday (BikinginLA)",
+        "published": "2026-10-20"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "inc-0041",
+    "kind": "policy_event",
+    "date": "2026-11-03",
+    "place_text": "Lake Forest City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Lake Forest",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council advanced rules letting sheriff's deputies impound e-bikes (Class 3 ridden under 16, unlicensed devices over 20 mph, under-16 riders in restricted areas); meeting held on Election Night.",
+    "sources": [
+      {
+        "url": "https://voiceofoc.org/2026/11/lake-forest-cracks-down-on-e-bikes",
+        "title": "Lake Forest Cracks Down on E-Bikes (Voice of OC)",
+        "published": "2026-11-12"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "inc-0042",
+    "kind": "policy_event",
+    "date": "2026-11-10",
+    "place_text": "Mission Viejo City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Mission Viejo",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council voted 4-1 on first reading of an e-bike ordinance with operating rules and impound for unsafe use or illegal equipment; final reading set for Dec 8.",
+    "sources": [
+      {
+        "url": "https://www.missionviejo.gov/news/council-gives-green-light-e-bike-ordinance-traffic-improvement-projects-and-more",
+        "title": "Council gives green light to e-bike ordinance, traffic improvement projects and more (City of Mission Viejo)",
+        "published": "2026-11-12"
+      },
+      {
+        "url": "https://patch.com/california/missionviejo/city-cracks-down-e-bike-regulations-mission-viejo",
+        "title": "City Cracks Down On E-Bike Regulations In Mission Viejo (Patch)",
+        "published": "2026-11-13"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0043",
+    "kind": "policy_event",
+    "date": "2026-11-17",
+    "place_text": "Santa Ana City Council",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "city",
+    "city": "Santa Ana",
+    "vehicle": "ebike",
+    "severity": "n/a",
+    "minor_involved": null,
+    "near_school": null,
+    "summary": "Council adopted bicycle and e-bike rules: unsafe-riding ban, no riding on playgrounds, speed limits, temporary holds of bikes ridden unsafely by minors, 48-hour impound of Class 3 ridden under 16.",
+    "sources": [
+      {
+        "url": "https://santa-ana.gov/santa-ana-city-council-adopts-new-bicycle-and-e-bike-safety-regulations",
+        "title": "Santa Ana City Council adopts new bicycle and e-bike safety regulations (City of Santa Ana)",
+        "published": "2026-11-18"
+      },
+      {
+        "url": "https://newsantaana.com/santa-ana-joins-oc-wide-crackdown-on-reckless-e-bikes-and-illegal-e-motos",
+        "title": "Santa Ana joins OC-wide crackdown on reckless e-bikes and illegal e-motos (New Santa Ana)",
+        "published": null
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "inc-0044",
+    "kind": "crash",
+    "date": "2026-11-19",
+    "place_text": "Adams Ave and Placentia Ave, Costa Mesa",
+    "lat": null,
+    "lon": null,
+    "geocode_precision": "intersection",
+    "city": "Costa Mesa",
+    "vehicle": "ebike",
+    "severity": "fatal",
+    "minor_involved": false,
+    "near_school": null,
+    "summary": "Adult e-bike rider crossing against a red light around 6:10 p.m. was struck by an eastbound car and died.",
+    "sources": [
+      {
+        "url": "https://abc7.com/story/costa-mesa-bike-rider-killed-crash-hospital-reports-45-increase-injuries/20060972",
+        "title": "Costa Mesa e-bike rider killed in crash as hospital reports 45% increase in e-bike injuries (ABC7)",
+        "published": "2026-11-20"
+      },
+      {
+        "url": "https://www.nbclosangeles.com/news/local/costa-mesa-deadly-e-bike-crash/3973290",
+        "title": "Crash between e-bike and vehicle leaves man dead in Costa Mesa (NBC Los Angeles)",
+        "published": "2026-11-19"
+      }
+    ],
+    "confidence": "high"
+  }
+]

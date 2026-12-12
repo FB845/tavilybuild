@@ -16,7 +16,8 @@ Give Orange County school districts a privacy-safe picture of **where and when s
 
 nuisance → near miss → contact → injury → death
 
-- **Official crash data** (CHP's CCRS, on data.ca.gov) has e-bike and scooter vehicle codes and coordinates. But coding varies by agency, solo falls are under-reported, and some "e-bikes" are really e-motos.
+- **Official crash data** (CHP's CCRS, on data.ca.gov) has e-bike and scooter vehicle codes (91 and 94) and coordinates, and it can be queried live. In 2025 it shows **390 OC crashes with an e-bike, 120 of them with a rider aged 10–17**. Half to two-thirds of those youth crashes fall in the 7–9 am and 2–5 pm hours, which are school commute times. But coding varies wildly by agency (Santa Ana coded 10 e-bike crashes against 205 bicycle crashes), about a quarter of records lack coordinates, and some "e-bikes" are really e-motos. Details: [`research/datasets.md`](research/datasets.md).
+- **CHOC (Rady Children's) trauma counts:** e-bike trauma patients went from 1 in 2021 to 201 in 2025.
 - **Hospitals** see more injuries, but record where the patient lives, not where the crash happened. Providence Mission alone treated 136 e-bike injuries from January to September 2026, against 94 in the same months of 2025.
 - **The bottom of the pyramid barely exists as data.** Huntington Beach police logged 1,300+ e-bike and scooter nuisance calls (near misses included) since May 2023, in dispatch logs, not on a map.
 
@@ -26,13 +27,25 @@ nuisance → near miss → contact → injury → death
 - Brea Olinda, Westminster SD, Manhattan Beach USD and San Marcos USD all run course-plus-sticker permits in some form. Manhattan Beach numbers each sticker per student; San Marcos requires a parent at the workshop.
 - Huntington Beach police run a student course that parents must attend.
 - Vendors (RidePermit, PedalAce, E-Bike Sense) handle registration, training and stickers.
-- **Gap:** all of this measures whether a permit was issued, not how kids actually ride. We found no district publishing before-and-after results. Our pitch: districts are rolling out permit programs with no way to tell whether they work.
+- **Our policy tracker covers all 28 OC districts** ([`data/policies.json`](../data/policies.json)):
+  - Full K–8 bans: Newport-Mesa, and Orange Unified in phases (preschool–6 now, 7–8 from fall 2027).
+  - Partial bans by grade: Huntington Beach City (TK–5), Ocean View (K–3), Irvine (elementary), Fountain Valley (e-bikes for 6–8 only).
+  - 14 districts require a permit, 15 a course, and 5 require a parent to attend (Brea Olinda, Irvine middle schools, Laguna Beach, Savanna, Tustin).
+  - 11 districts have nothing district-wide (some schools have their own rules).
+- **What the evidence says** ([`research/interventions.md`](research/interventions.md)):
+  - Classroom bike courses raise knowledge but have **not been shown to reduce injuries**.
+  - The things with crash-reduction evidence are street changes (Safe Routes to School, speed measures, protected lanes) and graduated licensing for teen drivers.
+  - Marin County's age rules came with a small early dip in youth e-bike injuries, which the county itself warns not to over-read.
+- **Gap:** all of this measures whether a permit was issued, not how kids actually ride. No program we found has a before-and-after evaluation with a comparison group. Our pitch: districts are rolling out permit programs with no way to tell whether they work.
 
 ## Data layers
 
 1. **State crash data (injuries, months behind).** CCRS crashes and parties, filtered to OC, e-bike and scooter, near schools, at commute times.
 2. **Public records via Tavily (day one).** News crash reports, police releases, school board and council minutes, district e-bike policies. Claude turns each one into a structured incident with a source link.
-3. **Crossing guard tallies (the centerpiece).** Same person, same corner, same times every school day, so we can measure change at a spot over time. In OC most guards come from one contractor, All City Management Services, which works for the Sheriff (unincorporated areas), Anaheim, Orange and several other cities. One partnership crosses jurisdictions. They already log guard check-ins by phone location.
+3. **Crossing guard tallies (the centerpiece).** Same person, same corner, same times every school day, so we can measure change at a spot over time.
+   - **Who employs them:** the main OC contractor, All City Management Services (ACMS), works for the Sheriff (65 posts, 28 schools in unincorporated areas) and for Anaheim (~68 guards), Orange, Tustin, Costa Mesa, Buena Park, La Palma and San Clemente. Irvine and Fullerton employ their own guards, and Mission Viejo uses another vendor. One partnership covers much of OC, not all of it, and **cities pay for guards, not districts**, so a pilot needs a city partner.
+   - **Phones already in hand:** ACMS logs guard check-ins by phone location. We found no OC contract that asks guards to report near misses; some contracts in Connecticut and New York do.
+   - **Coverage caveat:** posts are placed where young children walk, so teen e-bike routes may pass few guards. Pair guard posts with campus staff at middle and high schools.
    - Guards' hands are full during the shift, so they log a 30-second tally at the end of it, by voice. Claude turns the voice note into structured counts.
    - Counts, not kids.
 4. **Staff reports.** Campus supervisors, school police officers and admins on duty. A 10-second form, with an optional sticker number that only the district can link to a student.
@@ -43,15 +56,17 @@ nuisance → near miss → contact → injury → death
 
 - **Map places, not people.** No photos, faces, names or plates, ever.
 - **Counts, not kids.** Guards and community report behaviors and counts.
-- **Sticker numbers are for the district only.** Our tool passes a number along; only the district's own system links it to a student.
+- **Sticker numbers are for the district only.** A staff report tied to a sticker number is likely a FERPA education record and a California pupil record (counsel to confirm). So sticker numbers live in a district-only store, never in shared or public files. Only the district's own system links them to a student.
+- **Guard against uneven enforcement.** In LA County, 7 in 10 sheriff bike stops involved Latino riders, and crowdsourced reports skew toward wealthier areas. Weight hotspots by rates from consistent observers (guards, staff), not raw complaint counts. Always pair enforcement suggestions with infrastructure and education options. Check where the map sends police.
 - **Public views:** pins snapped to a block or intersection; an area appears only after enough reports from enough different people; publishing is delayed.
 - **No home addresses or exact routes** for students.
 - **Simulated data is labeled** `simulated: true` everywhere it appears, including in the UI.
 
 ## How behavior changes (no name-shaming)
 
-- **Shaming backfires.** In Cialdini's Petrified Forest study, a sign saying many visitors stole wood roughly doubled theft compared with no sign. Public shaming can push behavior underground, and for teens who film their own stunts it's free clout.
-- **Escalating private consequences through the permit:** private parent notice → refresher course → permit suspended → permit revoked. Police get involved only for e-motos or dangerous incidents.
+- **Shaming backfires.** In Cialdini's Petrified Forest study (as reported secondhand), a sign saying many visitors stole wood roughly doubled theft compared with no sign. Public shaming can push behavior underground, and for teens who film their own stunts it's free clout.
+- **A graduated e-bike permit, modeled on teen driver licensing** (the intervention with the strongest crash evidence): privileges grow with a clean record. Consequences escalate privately: parent notice → refresher course → permit suspended → permit revoked. Police get involved only for e-motos or dangerous incidents.
+- **Peer leaders:** in a 56-school randomized trial, small groups of well-connected students publicly opposing conflict cut disciplinary reports about 25%. Student riders can be messengers, not just targets.
 - **Positive norms from real data:** "most of our riders walked their bikes on campus this week."
 - **School-vs-school challenges:** group pressure, no individual call-outs.
 - **Fix the environment:** sidewalk riding next to a scary road is evidence for the city and for Safe Routes to School funding.
@@ -81,7 +96,19 @@ nuisance → near miss → contact → injury → death
 4. **Staff report form and private parent notice** as clickable mockups.
 5. **Principal's weekly brief,** written by Claude from the layers.
 
-**Open decisions:** the name, the pilot district (Anaheim or Orange keeps the crossing guard contractor story airtight; Newport-Mesa has the boldest policy), and the track.
+**Pilot district options:**
+- **Newport-Mesa (Costa Mesa + Newport Beach).** It has the boldest policy, and Costa Mesa uses ACMS. There's also a live problem to measure: after the K–8 ban, neighbors complain that students park e-bikes on their streets instead of on campus.
+- **Anaheim.** It has about 68 ACMS guards and already won $980K in federal funding (SS4A) for a Safe Routes to School plan, but no district-wide e-bike rules.
+
+**Funding hook:** the state traffic safety office's (OTS) next grant round is due **January 31, 2027** (submit by January 29). School districts can apply directly, no local match is needed, and data collection devices are fundable.
+
+**Data hook:** from January 1, 2027, SB 1167 requires police crash reports to record the e-bike's label, so crash data will start separating e-bikes from e-motos. See [`research/landscape.md`](research/landscape.md).
+
+**Open decisions:** the name, the pilot district and the track.
+
+## Research
+
+Full research notes, with sources on every claim, are in [`docs/research/`](research/README.md).
 
 ## Sources
 

@@ -26,6 +26,8 @@ You should see Tavily tool calls stream past, then a cited answer.
 |---|---|
 | [`docs/BRIEF.md`](docs/BRIEF.md) | The problem, data layers, privacy rules, the Build Day plan, sources |
 | [`docs/DATA.md`](docs/DATA.md) | Shared JSON formats for every layer. **Read before touching `data/`.** |
+| [`docs/research/`](docs/research/README.md) | Research with sources: datasets, what works, guards and privacy, competitors and funding. **Start with its README.** |
+| `data/policies.json`, `data/incidents.json` | Seeded: e-bike policies of all 28 OC districts; 43 public-record incidents |
 | [`core/agent.py`](core/agent.py) | Claude + Tavily helpers: `ask()`, `structured()`, `load_env()` |
 | [`pipelines/`](pipelines/) | Scripts that build each data layer (specs in its README) |
 | [`web/`](web/) | The demo app (spec in its README) |
@@ -38,7 +40,7 @@ You should see Tavily tool calls stream past, then a cited answer.
 |---|---|
 | District policy tracker (`pipelines/policy_tracker.py`) | |
 | Public-record incidents (`pipelines/incidents.py`) | |
-| State crash data, run on a laptop (`pipelines/crashes.py`) | |
+| State crash data: script ready, run it on a laptop (`pipelines/crashes.py`) | |
 | Guard voice tally (`pipelines/guard_tally.py`) | |
 | Principal's weekly brief (`pipelines/brief.py`) | |
 | Demo app (`web/index.html`) | |

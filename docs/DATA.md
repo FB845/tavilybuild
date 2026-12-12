@@ -25,6 +25,7 @@ Everyone writes and reads these shapes, so the pipelines and the map can be buil
 ```json
 {
   "district": "Newport-Mesa Unified School District",
+  "district_type": "unified",
   "cities": ["Newport Beach", "Costa Mesa"],
   "k8_ebike_ban": true,
   "ebikes_allowed_grades": "9-12",
@@ -62,29 +63,33 @@ Everyone writes and reads these shapes, so the pipelines and the map can be buil
   "vehicle": "emoto",
   "severity": "injury",
   "minor_involved": true,
+  "near_school": true,
   "summary": "One line, no names.",
   "sources": [{"url": "https://...", "title": "...", "published": "2026-05-07"}],
   "confidence": "high"
 }
 ```
-`kind`: `crash` · `enforcement` · `complaint` · `policy_event`. `geocode_precision`: `exact` · `intersection` · `street` · `city`; the map should not draw `city`-level points as hotspots.
+`kind`: `crash` · `enforcement` · `complaint` · `policy_event`. `geocode_precision`: `exact` · `intersection` · `street` · `landmark` · `city`; the map should not draw `city`-level points as hotspots. `lat`/`lon` stay `null` until geocoded (never guessed). `near_school`: `true` when the source ties it to a school or school commute, else `null`.
 
 ### `data/crashes.json`: state crash data (CCRS), processed
+Built by `pipelines/crashes.py`. `datetime` is local time with no offset, as CCRS publishes it. Exact party ages are not kept, only `minor_party`. `lat`/`lon` are `null` for about a quarter of crashes; `place_text` (roads + city) is there for geocoding.
 ```json
 {
   "collision_id": "1234567",
-  "datetime": "2025-10-14T15:12:00-07:00",
+  "datetime": "2025-10-14T15:12:00",
   "city": "Huntington Beach",
+  "place_text": "WARNER AVE & ST GEORGE LN, Huntington Beach",
   "lat": 33.0, "lon": -117.0,
   "vehicles": ["ebike"],
   "severity": "injury",
   "number_injured": 1, "number_killed": 0,
   "minor_party": true,
   "in_commute_window": true,
-  "nearest_school_id": "...", "distance_to_school_m": 420
+  "nearest_school_id": "...", "distance_to_school_m": 420,
+  "sources": [{"url": "https://data.ca.gov/@california-highway-patrol/ccrs/r/...", "title": "CHP California Crash Reporting System, Crashes_2025"}]
 }
 ```
-Built from CCRS crash + party tables: e-bike is party vehicle-type code 91, scooter/motorboard 94 (per published analyses; confirm against the CCRS data dictionary). Coding varies by agency, so treat the counts as a floor.
+Built from the CCRS Crashes + Parties tables: e-bike is party `Vehicle1TypeId` 91 and scooter/motorboard is 94, confirmed in the live data (`docs/research/datasets.md`). `severity` is `contact` when nobody was injured. Coding varies a lot by agency, so treat the counts as a floor.
 
 ### `data/posts.json`: crossing guard locations
 ```json
@@ -110,9 +115,9 @@ Behaviors not in `counts` mean zero seen. Rates = count / `ebikes_seen_approx`.
 
 ### `data/staff_reports.json`: campus staff on duty
 ```json
-{"id": "sr-0001", "school_id": "...", "spot": "north gate", "datetime": "2026-12-08T15:05:00-08:00", "behaviors": ["weaving_pedestrians"], "severity": "near_miss", "sticker_number": "NM-0412", "reporter_role": "campus_supervisor", "simulated": true}
+{"id": "sr-0001", "school_id": "...", "spot": "north gate", "datetime": "2026-12-08T15:05:00-08:00", "behaviors": ["weaving_pedestrians"], "severity": "near_miss", "has_sticker_followup": true, "reporter_role": "campus_supervisor", "simulated": true}
 ```
-`sticker_number` is optional and only goes to the district. The public map never shows it.
+**Sticker numbers never go in this file.** A report tied to a sticker number is likely a FERPA education record and a California pupil record (see `docs/research/guards-reporting-privacy.md`; counsel to confirm). When staff enter a sticker number, it goes to a separate district-only store keyed by the report `id`: `district_only/sticker_followups.json`, which git ignores. The shared file only says `has_sticker_followup: true`. For the demo, use simulated numbers only.
 
 ### `data/community_reports.json`: parents, neighbors, students
 ```json
