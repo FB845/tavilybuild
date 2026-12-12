@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.tavily/
+.DS_Store
+
+# Big downloads (e.g. state crash CSVs) stay local; commit only the small processed files
+data/raw/
