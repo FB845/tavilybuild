@@ -1,0 +1,16 @@
+[
+ {
+  "school_id": "cmhs",
+  "name": "Costa Mesa High School",
+  "district": "Newport-Mesa Unified School District",
+  "level": "high",
+  "lat": 33.67049,
+  "lon": -117.90455,
+  "sources": [
+   {
+    "url": "https://www.openstreetmap.org/#map=17/33.67049/-117.90455",
+    "title": "Campus outline, OpenStreetMap"
+   }
+  ]
+ }
+]

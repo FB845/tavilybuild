@@ -1,0 +1,7 @@
+[
+{"post_id":"post-01","name":"Fairview Rd & Adams Ave","school_id":"cmhs","lat":33.67598,"lon":-117.9078,"operator":"ACMS","simulated":true},
+{"post_id":"post-02","name":"Fairview Rd & Arlington Dr","school_id":"cmhs","lat":33.66885,"lon":-117.90771,"operator":"ACMS","simulated":true},
+{"post_id":"post-03","name":"Fairview Rd & Merrimac Way","school_id":"cmhs","lat":33.66742,"lon":-117.90778,"operator":"ACMS","simulated":true},
+{"post_id":"post-04","name":"Fairview Rd & Fair Dr","school_id":"cmhs","lat":33.66385,"lon":-117.90764,"operator":"ACMS","simulated":true},
+{"post_id":"post-05","name":"Harbor Blvd & Fair Dr","school_id":"cmhs","lat":33.66327,"lon":-117.91909,"operator":"ACMS","simulated":true}
+]

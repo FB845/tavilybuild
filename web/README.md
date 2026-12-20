@@ -16,3 +16,7 @@ One self-contained `index.html` (no build step) that reads the files in `data/` 
 - Private parent notice mockup, triggered by a staff report with a sticker number
 
 **Privacy on screen:** no names, photos or sticker numbers on the public view. Community reports appear only above the threshold in `docs/DATA.md`.
+
+## As deployed
+
+`web/` is the site as deployed to Netlify (slow-zone, served at slowzone.freddiejiang.one): `index.html`, its data snapshot in `web/data/` and Leaflet in `web/vendor/`. Deploy the `web/` folder as is; there is no build step. Dec 20, 2026: phone layout pass (slimmer header, map before filters, scrolling tables) and Leaflet bundled instead of loaded from cdnjs. The `/api/tally` function is not part of this folder; without it the field report uses the built-in parser.

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow Zone · student e-bike safety signal (demo)</title>
+<meta name="description" content="A privacy-safe picture of where and when student e-bike trouble happens on the way to school. Demo for the Newport-Mesa pilot around Costa Mesa High; counts are simulated.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+:root{--page:#f2f4f7;--sheet:#fff;--ink:#0f1724;--graphite:#4b5565;--rule:#d7dce3;--control:#7a8494;--blue:#1e4fd6;--blue-ink:#1a3fa8;--tint:#e6edfc;--ground:#e4e8ee;
+--s1:#fde8cf;--s2:#f8b771;--s3:#eb7a2c;--s4:#b4480c;--s5:#5c2408;--good:#17663a;--good-bg:#e3f2e8;--bad:#a3162e;--bad-bg:#fbe6e9;--same-bg:#eef0f3;
+--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/22px var(--sans);overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:40px;font-weight:600;letter-spacing:-.02em}h2{font-size:20px;line-height:28px;font-weight:600}h3{font-size:16px;line-height:22px;font-weight:600}
+a{color:var(--blue)}a:hover{color:var(--ink)}
+.num{font-family:var(--mono);font-weight:500}.small{font-size:13px;line-height:18px;color:var(--graphite)}.label{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}.grow{flex:1}
+.btn{height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--control);background:var(--sheet);color:var(--ink);font:600 14px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}.btn.quiet{border-color:transparent;background:transparent;color:var(--blue);text-decoration:underline;text-underline-offset:4px;padding:0 4px}
+.btn.block{width:100%}.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.spot:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chip{min-height:44px;padding:6px 12px;border-radius:4px;border:1px solid var(--control);background:var(--sheet);color:var(--ink);font:600 13px/16px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-align:center}
+.chip[aria-pressed=true]{background:var(--tint);border:1.5px solid var(--blue);color:var(--blue-ink)}.chip[aria-pressed=true]::before{content:"✓";font-weight:700}
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:4px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid var(--rule);background:var(--sheet)}
+.tag.sim{border:1.5px dashed var(--graphite);color:var(--graphite)}.tag.priv{background:var(--ink);border-color:var(--ink);color:#fff}.tag.src{color:var(--blue);text-decoration:none}
+.sev{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap}.sev b{display:inline-flex;width:26px;height:26px;border-radius:4px;align-items:center;justify-content:center;font:600 13px var(--mono)}
+.chg{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:4px;font-size:13px;font-weight:600;white-space:nowrap}.chg.better{background:var(--good-bg);color:var(--good)}.chg.worse{background:var(--bad-bg);color:var(--bad)}.chg.same{background:var(--same-bg);color:var(--graphite)}
+.banner{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:6px;border:1px solid var(--rule);background:var(--sheet)}.banner.dark{background:var(--ink);border-color:var(--ink);color:#fff}.banner.dark .small{color:#c9d1dc}.banner.simb{border:1.5px dashed var(--graphite)}
+input[type=text],input[type=search],textarea,select{font:16px var(--sans);color:var(--ink);background:var(--sheet);border:1px solid var(--control);border-radius:6px;padding:10px 12px;min-height:44px;width:100%}
+textarea{resize:vertical;line-height:22px}label.f{font-size:13px;line-height:18px;font-weight:600;display:block;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+table.t{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:8px;overflow:clip;background:var(--sheet)}
+.t th,.t td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--rule);font-size:14px;line-height:20px;vertical-align:middle}.t thead th{background:var(--page);font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+.t tbody tr:last-child>*{border-bottom:0}.t td.r,.t th.r{text-align:right}.scroll{overflow-x:auto}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--sheet);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:1200}
+.topin{max-width:1440px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}.brand i{display:inline-flex;width:26px;height:26px;border-radius:5px;background:var(--ink);align-items:center;justify-content:center}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;flex:1}
+.tab{flex:none;height:44px;padding:0 14px;border:0;border-radius:6px;background:transparent;font:600 14px var(--sans);color:var(--graphite);cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.tab[aria-current=page]{background:var(--tint);color:var(--blue-ink)}
+.simbar{background:var(--page);border-top:1px solid var(--rule)}.simbar .topin{padding:6px 24px;gap:8px 16px}
+main{max-width:1440px;margin:0 auto;padding:24px}
+@media (max-width:700px){.brand .small{display:none}nav.tabs{flex-basis:100%}main{padding:16px}}
+.view{display:none}.view.on{display:block}
+.pagehead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.pagehead p.lede{font-size:16px;line-height:24px;color:var(--graphite);max-width:760px;margin-top:6px}
+.simshort{display:none}
+.lablink{color:var(--graphite);font-size:13px;text-decoration:none;border-bottom:1px solid var(--rule)}
+/* phone pass, Dec 2026 */
+@media (max-width:700px){
+ .topin{padding:8px 16px;gap:6px 12px}
+ .simbar .topin{padding:6px 16px;flex-wrap:nowrap}
+ .simlong{display:none}.simshort{display:inline;min-width:0}
+ #resetDemo{height:28px!important;padding:0 10px;font-size:13px;flex:none}
+ nav.tabs{margin:0 -16px;padding:0 16px;scroll-padding:0 16px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .tab{height:38px;padding:0 12px;font-size:14px}
+ .hero h1{font-size:38px;line-height:1.08}
+ .hero .lede{font-size:17px;line-height:26px}
+ h1{font-size:28px;line-height:34px}
+ .citygrid .rail{order:3}
+ #briefTable,#fuTable,#polTable{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ #polKpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .simbar .tag{flex:none}
+ #map{height:62vh!important;min-height:360px}
+}
+</style>
+<header class="top">
+  <div class="topin">
+    <div class="brand"><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span>Slow Zone</span><span class="small" style="font-weight:400">Newport-Mesa pilot · Costa Mesa High</span></div>
+    <nav class="tabs" aria-label="Views">
+      <a class="tab" href="#about">About</a><a class="tab" href="#city">City map</a><a class="tab" href="#brief">Principal brief</a><a class="tab" href="#field">Field reports</a><a class="tab" href="#parents">Parents</a><a class="tab" href="#district">District only</a><a class="tab" href="#policies">County policies</a>
+    </nav>
+  </div>
+  <div class="simbar"><div class="topin">
+    <span class="tag sim">Simulated</span>
+    <span class="small simlong">Streets and policies are real. Every count, report and crash on these screens is made up for the demo. <b style="color:var(--ink)">We map places, not people.</b></span><span class="small simshort">Demo data, real streets.</span>
+    <span class="grow"></span><button class="btn quiet" id="resetDemo" type="button" style="height:32px">Reset demo</button>
+  </div></div>
+</header>
+
+<main>
+<p id="loading" class="small" style="padding:40px 0">Loading map and data…</p>
+
+
+<!-- ============ ABOUT ============ -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding:12px 0 28px}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:52px;line-height:1.05}.hero .lede{font-size:20px;line-height:30px;color:var(--graphite);margin-top:16px;max-width:640px}
+.keys{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.keys span{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;background:var(--tint);color:var(--blue-ink);font-weight:600;font-size:15px;border:1.5px solid var(--blue)}
+.big{font-size:20px;line-height:28px;font-weight:600;color:var(--ink)}
+.pyr{display:flex;flex-direction:column;gap:6px}.pyr div{display:flex;align-items:center;gap:12px}.pyr span.bar{height:34px;border-radius:4px;display:flex;align-items:center;padding:0 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 0}@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat .num{font-size:44px;line-height:52px}.stat{padding:20px}.stat p.small a{color:var(--graphite)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media (max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sec{margin:80px 0 24px;padding-top:32px;border-top:1px solid var(--rule)}.sec h2{font-size:34px;line-height:40px}.sec .small{font-size:16px;line-height:24px;margin-top:6px}
+#v-about .card{padding:28px;gap:16px}#v-about .card h3{font-size:22px;line-height:28px}#v-about .card li,#v-about .card p{font-size:16px;line-height:24px}#v-about .card .small,#v-about .card ul.small li{font-size:14px;line-height:21px;color:var(--graphite)}#v-about .card p.big{font-size:20px;line-height:28px;color:var(--ink)}
+.card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+</style>
+<section class="view" id="v-about" aria-labelledby="h-about">
+  <div class="hero">
+    <div><p class="label"><a class="lablink" href="https://lab.freddiejiang.one/">Freddie Jiang's lab</a> · Claude x Tavily Build Day · Orange County</p>
+      <h1 id="h-about">Slow Zone: see student e-bike trouble before it becomes an injury</h1>
+      <p class="lede">School districts are rolling out e-bike permits with no way to tell if they work. Slow Zone gives them a privacy-safe picture of <b style="color:var(--ink)">where and when</b> students ride unsafely on the way to school, from the people who already stand on those corners, and turns it into action for principals, families and cities. Without shaming kids.</p>
+      <div class="keys"><span>Places, not people</span><span>Counts, not kids</span><span>Private, not shaming</span><span>Equity check</span><span>Grant-ready evidence</span></div>
+      <div class="cta"><a class="btn primary" href="#city">See the hotspot map</a><a class="btn" href="#field">Try a guard's tally</a><a class="btn" href="#policies">28 district policies</a></div></div>
+    <div class="card"><p class="label">Injuries are the tip of the pyramid</p>
+      <div class="pyr">
+        <div><span class="bar" style="width:22%;background:var(--s5);color:#fff">Death</span></div>
+        <div><span class="bar" style="width:38%;background:var(--s4);color:#fff">Injury</span><span class="small">what crash data sees, months late</span></div>
+        <div><span class="bar" style="width:54%;background:var(--s3)">Contact</span></div>
+        <div><span class="bar" style="width:72%;background:var(--s2)">Near miss</span><span class="small">recorded nowhere</span></div>
+        <div><span class="bar" style="width:100%;background:var(--s1)">Nuisance: sidewalk riding, wrong way, no helmet</span></div>
+      </div>
+      <p class="small">Slow Zone counts the wide bottom of the pyramid every school day, so a district can act before the top grows.</p></div>
+  </div>
+
+  <div class="stats">
+    <div class="kpi stat"><p class="label">OC e-bike crashes, 2025</p><p class="num">390</p><p class="small">120 with a rider aged 10–17. <a href="https://data.ca.gov/@california-highway-patrol/ccrs/r/b8ce0ca4-b4e9-490d-b4d1-1f4ec48cbefb">State crash data (CCRS)</a></p></div>
+    <div class="kpi stat"><p class="label">Youth crashes at commute times</p><p class="num">50–67%</p><p class="small">Fall between 7–9 am or 2–5 pm: the trip to and from school. Same source.</p></div>
+    <div class="kpi stat"><p class="label">HB nuisance calls since 2023</p><p class="num">1,300+</p><p class="small">E-bike and scooter calls in dispatch logs, not on any map. <a href="https://www.ebikeaccess.org/huntington-beach-data">Huntington Beach data</a></p></div>
+    <div class="kpi stat"><p class="label">Districts with permit or course rules</p><p class="num">15 of 28</p><p class="small">None we found measures whether students ride more safely. <a href="#policies">Our policy tracker</a></p></div>
+  </div>
+
+  <div class="sec"><h2>How it works</h2><p class="small">Collect from steady observers, combine with public records, act privately.</p></div>
+  <div class="cols3">
+    <div class="card"><p class="label">1 · Collect</p><h3>The people already on the corner</h3><p class="big">Guards, staff, students, neighbors</p><ul class="small">
+      <li><b>Crossing guards</b> say a 30-second end-of-shift note; Claude turns it into counts at their post.</li>
+      <li><b>Campus staff</b> file a 10-second report, with an optional permit sticker number.</li>
+      <li><b>Students</b> mark scary streets in the permit course; <b>parents and neighbors</b> flag places, never people.</li></ul></div>
+    <div class="card"><p class="label">2 · Combine</p><h3>One map of places, not people</h3><p class="big">Ranked per 100 riders</p><ul class="small">
+      <li>Hotspots ranked by <b>rate per 100 riders</b> from steady observers, not by who complains most.</li>
+      <li>State crash data and public records found with <b>Tavily</b> (news, police releases, board minutes), each with a source link.</li>
+      <li>Community pins only after 5 reports from 3 people, 48 hours later.</li></ul></div>
+    <div class="card"><p class="label">3 · Act</p><h3>Each audience gets its own lever</h3><p class="big">Principals, families, cities</p><ul class="small">
+      <li><b>Principals:</b> a weekly brief: where to stand at pickup, what to tell parents.</li>
+      <li><b>Families:</b> a private note when their student's sticker is reported, on a graduated permit ladder like a teen driver's license.</li>
+      <li><b>Cities:</b> ranked spots with street fixes first, and an evidence pack for grants.</li></ul></div>
+  </div>
+
+  <div class="sec"><h2>The impact</h2></div>
+  <div class="cols3">
+    <div class="card"><h3>Prove what works</h3><p class="big">A real before-and-after for every corner.</p><p class="small">Same guard, same corner, same times every day means a real before-and-after. A district can finally see whether its permit, course or new crosswalk changed how kids ride, against a corner where nothing changed.</p><a class="btn quiet" href="#city">See the chart at Fairview &amp; Fair</a></div>
+    <div class="card"><h3>Change behavior without shaming</h3><p class="big">Private escalation, positive norms.</p><p class="small">Public shaming backfires and gives teens clout. Slow Zone escalates privately (note, refresher course, pause, revoke) and leads with positive norms: “8 in 10 of our riders did it right this week.”</p><a class="btn quiet" href="#parents">See what families get</a></div>
+    <div class="card"><h3>Fix streets, fairly, and fund it</h3><p class="big">Street fixes first, police last, grants ready.</p><p class="small">Sidewalk riding next to a scary road is evidence for a bike lane, not a ticket. An equity check flags when raw complaints would send police somewhere steady counts don't. Each spot exports a summary for Safe Routes and state traffic-safety grants (next round due Jan 31, 2027).</p><a class="btn quiet" href="#brief">See the principal's brief</a></div>
+  </div>
+
+  <div class="sec"><h2>Privacy is the design</h2></div>
+  <div class="card"><div class="cols3" style="gap:20px">
+    <div><h3>Map places, not people</h3><p class="small">No names, faces, photos or plates, ever. Pins snap to intersections.</p></div>
+    <div><h3>Counts, not kids</h3><p class="small">Guards and neighbors report behaviors and counts. Voice notes are deleted once they become counts.</p></div>
+    <div><h3>Sticker numbers stay with the district</h3><p class="small">A report tied to a sticker is likely a student record, so it lives in a district-only store and never reaches maps, briefs or the city.</p></div>
+  </div></div>
+
+  <div class="sec"><h2>Built with Claude and Tavily</h2></div>
+  <div class="cols3">
+    <div class="card"><h3>Tavily</h3><p>Researched e-bike rules for all 28 Orange County school districts, plus crash reports, police releases and board minutes, with every record keeping its source.</p></div>
+    <div class="card"><h3>Claude</h3><p>Turns a guard's spoken note into structured counts, writes the principal's weekly brief and parent message, and structures public records into a shared data format.</p></div>
+    <div class="card"><h3>Next: a pilot</h3><p>Newport-Mesa USD with the City of Costa Mesa and its crossing-guard contractor: 5 posts around Costa Mesa High, 8 weeks, one before-and-after.</p></div>
+  </div>
+  <p class="small" style="margin-top:20px">Streets © OpenStreetMap contributors. Statistics from the sources linked above. Counts on the demo screens are simulated and labeled.</p>
+</section>
+
+<!-- ============ CITY ============ -->
+<style>
+.citygrid{display:grid;grid-template-columns:260px minmax(0,1fr) 360px;gap:20px;align-items:start}
+@media (max-width:1200px){.citygrid{grid-template-columns:minmax(0,1fr) 340px}.rail{grid-column:1/-1;order:-1}}
+@media (max-width:860px){.citygrid{grid-template-columns:minmax(0,1fr)}}
+.toggle{min-height:44px;width:100%;border:0;background:transparent;display:flex;align-items:center;gap:10px;font:600 14px/18px var(--sans);color:var(--ink);cursor:pointer;text-align:left;padding:4px 0}
+.toggle small{display:block;font-weight:400;font-size:12px;line-height:16px;color:var(--graphite)}
+.toggle .kn{width:36px;height:20px;border-radius:999px;background:var(--rule);position:relative;flex:none}.toggle .kn::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.toggle[aria-checked=true] .kn{background:var(--blue)}.toggle[aria-checked=true] .kn::after{left:18px}
+.seg{display:flex;gap:4px;padding:2px;border-radius:6px;background:#e4e8ee}.seg button{flex:1;min-height:40px;border:0;border-radius:4px;background:transparent;font:600 13px var(--sans);color:var(--graphite);cursor:pointer}.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--control)}
+#map{height:620px;border-radius:6px;border:1px solid var(--rule);background:var(--ground)}
+.leaflet-container{background:var(--ground);font-family:var(--sans)}.leaflet-popup-content{font:14px/20px var(--sans);margin:12px 14px}.leaflet-control-attribution{font-size:11px}
+.pin{border-radius:50%;border:1.5px solid var(--ink);box-shadow:0 0 0 4px rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font:600 13px var(--mono);color:var(--ink)}
+.cpin{border-radius:50%;border:2px dashed var(--graphite);background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font:600 12px var(--mono);color:var(--graphite)}
+.sq{width:14px;height:14px;border-radius:2px;border:1.5px solid var(--ink)}.dia{width:14px;height:14px;transform:rotate(45deg);border:2px solid var(--blue);background:#fff}
+.stf{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);background:var(--s1)}
+.schooltag{background:var(--blue-ink);color:#fff;font:600 12px var(--sans);padding:3px 8px;border-radius:3px;white-space:nowrap;transform:translate(-50%,-50%);display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px}.legend span{display:inline-flex;align-items:center;gap:6px}
+ol.spots{margin:0;padding:0;list-style:none}
+.spot{display:flex;gap:12px;padding:12px 4px;border-top:1px solid var(--rule);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;font:inherit;color:inherit}
+.spot:hover,.spot.sel{background:var(--page)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}.acts span{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;border:1px solid var(--rule);font-size:12px;font-weight:600}
+.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:13px;margin:4px 0}.bars i{display:block;height:10px;border-radius:3px;background:var(--ink)}
+</style>
+<section class="view" id="v-city" aria-labelledby="h-city">
+  <div class="pagehead"><div><p class="label">City of Costa Mesa · public works and police</p><h1 id="h-city">E-bike hotspots near Costa Mesa High</h1>
+    <p class="lede">Where students' e-bike trouble clusters on the way to school, ranked by the people who count the same corner every day. Click a spot for its evidence.</p></div>
+    <div class="row"><span class="tag sim">Simulated</span></div></div>
+  <div class="citygrid">
+    <aside class="card rail" aria-label="Map layers and filters">
+      <h3>Layers</h3>
+      <div id="layerToggles"></div>
+      <hr style="border:0;border-top:1px solid var(--rule);margin:0">
+      <h3>Time</h3>
+      <div class="seg" id="winSeg"><button type="button" data-w="week">Week</button><button type="button" data-w="month">Month</button><button type="button" data-w="all">Semester</button></div>
+      <p class="small">School commute hours only. Guards count 7:00–8:45 and 2:00–4:30.</p>
+      <hr style="border:0;border-top:1px solid var(--rule);margin:0">
+      <h3>Rank by</h3>
+      <div class="seg" id="rankSeg"><button type="button" data-r="steady">Steady observers</button><button type="button" data-r="all">All reports</button></div>
+      <p class="small">Guards and staff count the same corner every day, so their rate per 100 riders leads. Raw report counts follow who reports most.</p>
+      <hr style="border:0;border-top:1px solid var(--rule);margin:0">
+      <h3>Severity</h3>
+      <div id="sevLegend" style="display:flex;flex-direction:column;gap:6px"></div>
+    </aside>
+    <div class="card" style="padding:16px">
+      <div id="map" role="region" aria-label="Map of hotspots within 1 mile of Costa Mesa High. The ranked list beside it says the same in words."></div>
+      <div class="legend"><span><i class="pin" style="width:18px;height:18px;background:var(--s2)"></i>Hotspot, size = rate per 100 riders</span><span><i class="cpin" style="width:18px;height:18px"></i>Community reports (shown after 5+ reports from 3+ people, 48 h later)</span><span><i class="dia"></i>Crossing guard post</span><span><i class="sq" style="background:var(--s4)"></i>Crash record</span><span><i class="stf"></i>Staff report</span></div>
+      <p class="small">Pins snap to intersections. Map data © OpenStreetMap contributors.</p>
+    </div>
+    <aside style="display:flex;flex-direction:column;gap:16px">
+      <div class="card"><div class="row between"><h3>Where to act first</h3><span class="small" id="rankNote"></span></div><ol class="spots" id="spotList"></ol></div>
+      <div class="card" id="equity"></div>
+    </aside>
+  </div>
+  <div class="card" id="spotDetail" style="margin-top:20px"></div>
+</section>
+
+<!-- ============ BRIEF ============ -->
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}.kpi .num{font-size:28px;line-height:34px}
+.briefgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}@media (max-width:1000px){.briefgrid{grid-template-columns:minmax(0,1fr)}}
+.ampm{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 12px;align-items:center;font-size:13px}.ampm .b{display:flex;flex-direction:column;gap:3px}.ampm .b i{display:block;height:9px;border-radius:2px}
+.quote{padding:12px 14px;border-radius:6px;background:var(--page);font-size:15px;line-height:22px}
+</style>
+<section class="view" id="v-brief" aria-labelledby="h-brief">
+  <div class="pagehead"><div><p class="label">Costa Mesa High · principal's weekly brief</p><h1 id="h-brief">Week of <span id="briefWeek"></span></h1>
+    <p class="lede" id="briefLine"></p></div>
+    <div class="row"><span class="tag sim">Simulated</span><button class="btn" type="button" id="copyBrief">Copy brief</button></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="briefgrid" style="margin-top:20px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card"><div class="row between"><h2>Hotspots</h2><span class="small">Guard rates per 100 riders, this week vs last</span></div><div class="scroll"><table class="t" id="briefTable"></table></div></div>
+      <div class="card"><div class="row between"><h2>Mornings vs afternoons</h2><span class="small">Unsafe moves per 100 riders</span></div><div class="ampm" id="ampm"></div>
+        <div class="legend"><span><i style="width:18px;height:9px;background:var(--control);border-radius:2px"></i>Morning drop-off</span><span><i style="width:18px;height:9px;background:var(--ink);border-radius:2px"></i>Afternoon pickup</span></div></div>
+    </div>
+    <aside style="display:flex;flex-direction:column;gap:16px">
+      <div class="card"><h3>Where to stand</h3><ol id="stand" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px"></ol></div>
+      <div class="card"><h3>Send to parents</h3><div class="quote" id="parentMsg"></div><p class="small">Positive norm first. No names, no shaming.</p><button class="btn primary block" type="button" id="toDigest">Add to the monthly digest</button></div>
+      <div class="card"><h3>Ask the city</h3><p id="cityAsk"></p><a class="btn block" href="#city" id="openEvidence">Open the evidence</a></div>
+      <div class="card"><div class="row between"><h3>Sticker follow-ups</h3><span class="tag priv">District only</span></div><p id="fuSummary"></p><a class="btn quiet" href="#district">Open follow-ups</a></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ FIELD ============ -->
+<style>
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}@media (max-width:980px){.fieldgrid{grid-template-columns:minmax(0,1fr)}}
+.stepper{display:inline-flex;align-items:center;gap:6px}.stepper button{width:44px;height:44px;border-radius:6px;border:1px solid var(--control);background:#fff;font:600 18px var(--sans);cursor:pointer}.stepper output{width:32px;text-align:center;font:500 18px var(--mono)}
+ul.counts{margin:0;padding:0;list-style:none}ul.counts li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}ul.counts li:first-child{border-top:0}
+.mic{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.mic.on{background:var(--bad)}
+.sevpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sevpick button{min-height:56px;border-radius:6px;border:1px solid var(--control);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font:600 12px var(--sans);color:var(--ink)}
+.sevpick button[aria-pressed=true]{border:1.5px solid var(--blue);background:var(--tint)}.sevpick b{display:inline-flex;width:22px;height:22px;border-radius:4px;align-items:center;justify-content:center;font:600 12px var(--mono)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:6px;font-size:14px;z-index:2000;max-width:min(560px,92vw);display:flex;gap:12px;align-items:center}.toast a{color:#fff}
+</style>
+<section class="view" id="v-field" aria-labelledby="h-field">
+  <div class="pagehead"><div><p class="label">Crossing guards and campus staff</p><h1 id="h-field">Field reports</h1>
+    <p class="lede">A guard's 30-second end-of-shift note becomes counts at their post. A campus staff report takes about 10 seconds. Both land on the map right away.</p></div></div>
+  <div class="fieldgrid">
+    <form class="card" id="tallyForm" aria-labelledby="h-tally" autocomplete="off">
+      <div class="row between"><div><h2 id="h-tally">End-of-shift tally</h2><p class="small">For crossing guards. Counts, not kids.</p></div><span class="tag sim">Simulated</span></div>
+      <div class="grid2"><div><label class="f" for="tPost">Post</label><select id="tPost"></select></div><div><label class="f" for="tShift">Shift</label><select id="tShift"><option value="am">Morning</option><option value="pm" selected>Afternoon</option></select></div></div>
+      <div><label class="f" for="tText">Tell us what you saw</label>
+        <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><textarea id="tText" rows="4"></textarea><button class="mic hide" type="button" id="micBtn" aria-label="Dictate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+        <p class="small" style="margin-top:6px">Mention about how many e-bikes passed, sidewalk or wrong-way riding, helmets, and any close calls. Leave out names.</p></div>
+      <button class="btn primary" type="submit" id="parseBtn">Turn into counts</button>
+      <div id="tallyOut" class="hide" style="display:flex;flex-direction:column;gap:12px">
+        <div class="row between"><p class="label" id="tallySource"></p><p><span class="num" id="seenOut" style="font-size:22px"></span> <span class="small">e-bikes passed</span></p></div>
+        <ul class="counts" id="countList"></ul>
+        <div class="row"><button class="btn" type="button" id="reparse">Change the note</button><button class="btn primary grow" type="button" id="saveTally">Save tally</button></div>
+      </div>
+    </form>
+    <form class="card" id="staffForm" aria-labelledby="h-staff" autocomplete="off">
+      <div class="row between"><div><h2 id="h-staff">Quick report</h2><p class="small">Costa Mesa High · campus staff on duty</p></div><span class="tag sim">Simulated</span></div>
+      <fieldset style="border:0;margin:0;padding:0"><legend class="f" style="font-size:13px;font-weight:600;margin-bottom:6px">Where?</legend><div class="grid2" id="sSpot"></div></fieldset>
+      <fieldset style="border:0;margin:0;padding:0"><legend style="font-size:13px;font-weight:600;margin-bottom:6px">What did you see?</legend><div class="grid3" id="sBeh"></div></fieldset>
+      <fieldset style="border:0;margin:0;padding:0"><legend style="font-size:13px;font-weight:600;margin-bottom:6px">How serious?</legend><div class="sevpick" id="sSev"></div>
+        <p class="small" style="margin-top:6px"><b style="color:var(--s4)">Someone hurt?</b> Call 911 first.</p></fieldset>
+      <div><label class="f" for="sSticker">Sticker number (optional)</label><input type="text" id="sSticker" inputmode="numeric" maxlength="6" placeholder="e.g. 0412" style="font-family:var(--mono)"><p class="small" style="margin-top:6px">Goes to the district only. Never on a map or shown to other parents.</p></div>
+      <button class="btn primary" type="submit">Send report</button>
+      <p class="small">No photos. Counts, not kids.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ PARENTS ============ -->
+<style>
+.phones{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.phone{width:390px;max-width:100%;background:var(--page);border:1px solid var(--rule);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.phone .bar{height:52px;background:#fff;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.phone .in{padding:16px;display:flex;flex-direction:column;gap:14px}
+ol.ladder{margin:0;padding:0;list-style:none}ol.ladder li{display:flex;gap:12px;align-items:flex-start;padding-bottom:10px;color:var(--graphite);font-size:14px}ol.ladder li b{width:24px;height:24px;border-radius:50%;border:1px solid var(--control);display:inline-flex;align-items:center;justify-content:center;font:600 12px var(--mono);flex:none;background:#fff}
+ol.ladder li.cur{color:var(--ink);font-weight:600}ol.ladder li.cur b{background:var(--ink);color:#fff;border-color:var(--ink)}
+#miniMap,#reportMap{height:190px;border-radius:8px;border:1px solid var(--rule)}
+</style>
+<section class="view" id="v-parents" aria-labelledby="h-parents">
+  <div class="pagehead"><div><p class="label">Parents and neighbors · phone screens</p><h1 id="h-parents">What families see</h1>
+    <p class="lede">A private note only when your student's sticker is reported. A monthly digest for every family. A place-only way to flag a spot.</p></div></div>
+  <div class="phones">
+    <article class="phone" aria-labelledby="h-notice"><div class="bar"><b>Slow Zone</b><span class="tag priv">Private</span></div><div class="in" id="notice"></div></article>
+    <article class="phone" aria-labelledby="h-digest"><div class="bar"><b>Slow Zone</b><span class="tag sim">Simulated</span></div><div class="in" id="digest"></div></article>
+    <article class="phone" aria-labelledby="h-rep"><div class="bar"><b>Report a spot</b><span class="tag sim">Simulated</span></div>
+      <form class="in" id="commForm" autocomplete="off">
+        <div class="banner"><div><p style="font-weight:600;font-size:14px">Places only</p><p class="small">No photos, names, plates or sticker numbers.</p></div></div>
+        <div><label class="f" for="cSpot">Where? Nearest intersection</label><select id="cSpot"></select></div>
+        <div id="reportMap" aria-hidden="true"></div>
+        <fieldset style="border:0;margin:0;padding:0"><legend style="font-size:13px;font-weight:600;margin-bottom:6px">What did you see?</legend><div class="grid2" id="cBeh"></div></fieldset>
+        <fieldset style="border:0;margin:0;padding:0"><legend style="font-size:13px;font-weight:600;margin-bottom:6px">When?</legend><div class="grid3" id="cWhen"></div></fieldset>
+        <button class="btn primary block" type="submit">Send report</button>
+        <p class="small" style="text-align:center">Shows on the map after 5 reports from 3 people, 48 hours later.</p>
+      </form></article>
+  </div>
+</section>
+
+<!-- ============ DISTRICT ============ -->
+<section class="view" id="v-district" aria-labelledby="h-district">
+  <div class="pagehead"><div><p class="label">Newport-Mesa USD · district safety staff</p><h1 id="h-district">Sticker follow-ups</h1>
+    <p class="lede">The only screen with sticker numbers. Each row walks the graduated permit privately: note, refresher course, paused, revoked.</p></div><div class="row"><span class="tag priv">District only</span><span class="tag sim">Simulated</span></div></div>
+  <div class="banner dark" style="margin-bottom:16px"><div><p style="font-weight:600">Sticker numbers stay on this screen.</p><p class="small">A report tied to a sticker is likely a student record (FERPA; counsel to confirm). It never reaches maps, briefs, other parents or the city. In the real tool this view sits behind district sign-in; names come only from the district's own student system.</p></div></div>
+  <div class="scroll"><table class="t" id="fuTable"></table></div>
+</section>
+
+<!-- ============ POLICIES ============ -->
+<section class="view" id="v-policies" aria-labelledby="h-pol">
+  <div class="pagehead"><div><p class="label">Orange County · 28 school districts</p><h1 id="h-pol">E-bike rules, district by district</h1>
+    <p class="lede">Researched with Tavily from district pages, board policies and news, with links. “Not found” means we couldn't find it, not “no”.</p></div><div class="row"><span class="tag">Real data</span><span class="tag" id="polChecked"></span></div></div>
+  <div class="kpis" id="polKpis" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div>
+  <div class="row" style="margin:16px 0"><input type="search" id="polSearch" placeholder="Search districts or cities" style="max-width:340px"><span id="polFilters" class="row"></span></div>
+  <div class="scroll"><table class="t" id="polTable"></table></div>
+</section>
+</main>
+
+<footer style="max-width:1440px;margin:0 auto;padding:24px;border-top:1px solid var(--rule)" class="small">
+  Built by Freddie Jiang at Claude x Tavily Build Day, Dec 12, 2026. Part of <a href="https://lab.freddiejiang.one/">Freddie Jiang's lab</a>, with <a href="https://github.com/FB845/tavilybuild">the source on GitHub</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). District policies researched with Tavily; every policy keeps its source links. Counts, reports and crash points are simulated and labeled. No names, faces, photos or plates, ever.
+</footer>
+<div id="toastBox" aria-live="polite"></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+{
+// ---------- constants ----------
+const SEV = {nuisance:[1,'#fde8cf','#0f1724','Nuisance'],near_miss:[2,'#f8b771','#0f1724','Near miss'],contact:[3,'#eb7a2c','#0f1724','Contact'],injury:[4,'#b4480c','#fff','Injury'],fatal:[5,'#5c2408','#fff','Fatal']};
+const SEVK = ['nuisance','near_miss','contact','injury','fatal'];
+const BEH = {sidewalk_riding:'Sidewalk riding',wrong_way:'Wrong way',no_helmet:'No helmet',double_riding:'Two on one bike',ran_signal_or_stop:'Ran a light or stop',unsafe_speed:'Too fast',weaving_pedestrians:'Weaving past walkers',group_riding:'Riding in a group',blocking_parking:'Parked in the way',emoto_seen:'E-moto',near_miss_vehicle:'Close call with a car',near_miss_pedestrian:'Close call with a walker',near_miss_guard:'Close call with the guard'};
+const NEAR = ['near_miss_vehicle','near_miss_pedestrian','near_miss_guard'];
+const NOW = new Date('2026-12-12T12:00:00-08:00');  // demo clock
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const sevHTML = (k, word = true) => { const s = SEV[k] || SEV.nuisance; return `<span class="sev"><b style="background:${s[1]};color:${s[2]}">${s[0]}</b>${word ? s[3] : ''}</span>`; };
+const chg = (kind, dir, word, rest = '') => `<span class="row" style="gap:6px"><span class="chg ${kind}">${{up:'↑',down:'↓',flat:'→'}[dir]} ${esc(word)}</span>${rest ? `<span class="small">${esc(rest)}</span>` : ''}</span>`;
+const fmt = (n, d = 0) => Number(n).toFixed(d);
+const toRad = d => d * Math.PI / 180;
+const meters = (a, b) => { const R = 6371000, dl = toRad(b[0] - a[0]), dn = toRad(b[1] - a[1]); const h = Math.sin(dl / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+function toast(html) { const b = $('#toastBox'); b.innerHTML = `<div class="toast" role="status">${html}</div>`; clearTimeout(toast.t); toast.t = setTimeout(() => b.innerHTML = '', 6000); }
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('ebd:' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('ebd:' + k, JSON.stringify(v)); } catch {} } };
+
+// ---------- data ----------
+const D = {};
+async function load(name) {
+  for (const base of ['data/', '../data/']) { try { const r = await fetch(base + name); if (r.ok) return await r.json(); } catch {} }
+  throw new Error('missing ' + name);
+}
+const S = { win: store.get('win', 'month'), rank: store.get('rank', 'steady'), layers: store.get('layers', {crashes: true, posts: true, staff: true, community: true}), sel: null,
+  myTallies: store.get('myTallies', []), myStaff: store.get('myStaff', []), myComm: store.get('myComm', []), followups: store.get('followups', null), staffSel: {spot: 'front gate', beh: ['sidewalk_riding'], sev: 'near_miss'}, commSel: {beh: ['sidewalk_riding'], when: 'This morning'} };
+
+// ---------- derived ----------
+const tallies = () => D.tallies.concat(S.myTallies);
+const staff = () => D.staff.concat(S.myStaff);
+let DAYS = [];
+function windowDays(w) { const n = {week: 5, month: 20, all: 9999}[w]; return new Set(DAYS.slice(-n)); }
+function prevWeekDays() { return new Set(DAYS.slice(-10, -5)); }
+const flagged = c => Object.entries(c).reduce((s, [k, v]) => s + v, 0);
+function postStats(days) {
+  const out = {};
+  for (const p of D.posts) out[p.post_id] = {seen: 0, flag: 0, near: 0, beh: {}, am: [0, 0], pm: [0, 0]};
+  for (const t of tallies()) { if (!days.has(t.date)) continue; const o = out[t.post_id]; if (!o) continue;
+    const f = flagged(t.counts); o.seen += t.ebikes_seen_approx; o.flag += f; o[t.shift][0] += f; o[t.shift][1] += t.ebikes_seen_approx;
+    for (const [k, v] of Object.entries(t.counts)) { o.beh[k] = (o.beh[k] || 0) + v; if (NEAR.includes(k)) o.near += v; } }
+  for (const o of Object.values(out)) o.rate = o.seen ? 100 * o.flag / o.seen : 0;
+  return out;
+}
+function communityClusters(days, publicOnly = true) {
+  const m = new Map(); const cutoff = new Date(NOW - 48 * 3600e3);
+  for (const r of D.community.concat(S.myComm)) {
+    const d = r.time_bucket.slice(0, 10); if (!days.has(d) && !r.mine) continue;
+    const key = r.lat + ',' + r.lon; const c = m.get(key) || {lat: r.lat, lon: r.lon, n: 0, who: new Set(), sev: 'nuisance', beh: {}, pending: 0};
+    const old = new Date(d + 'T23:59:00-08:00') <= cutoff && !r.mine;
+    if (!old) { c.pending++; m.set(key, c); continue; }
+    c.n++; c.who.add(r.reporter_id); if (SEVK.indexOf(r.severity) > SEVK.indexOf(c.sev)) c.sev = r.severity;
+    for (const b of r.behaviors) c.beh[b] = (c.beh[b] || 0) + 1; m.set(key, c);
+  }
+  const all = [...m.values()].map(c => ({...c, people: c.who.size, shown: c.n >= 5 && c.who.size >= 3}));
+  return publicOnly ? all.filter(c => c.shown) : all;
+}
+function spotName(lat, lon) { let best = null; for (const s of INTERSECTIONS) { const d = meters([lat, lon], [s.lat, s.lon]); if (d < 60 && (!best || d < best.d)) best = {...s, d}; } return best ? best.name : 'Unnamed corner'; }
+let INTERSECTIONS = [];
+function buildSpots() {
+  const days = windowDays(S.win), ps = postStats(days), clusters = communityClusters(days);
+  const st = staff().filter(r => days.has(r.datetime.slice(0, 10)));
+  const cr = D.crashes.filter(c => S.win === 'all' || days.has(c.datetime.slice(0, 10)));
+  const spots = D.posts.map(p => { const o = ps[p.post_id];
+    const near = st.filter(r => meters([r.lat, r.lon], [p.lat, p.lon]) < 160), crash = cr.filter(c => meters([c.lat, c.lon], [p.lat, p.lon]) < 90);
+    const comm = clusters.find(c => meters([c.lat, c.lon], [p.lat, p.lon]) < 60);
+    let worst = o.near ? 'near_miss' : 'nuisance';
+    for (const x of near.concat(crash)) if (SEVK.indexOf(x.severity) > SEVK.indexOf(worst)) worst = x.severity;
+    return {id: p.post_id, name: p.name, lat: p.lat, lon: p.lon, post: p, rate: o.rate, seen: o.seen, flag: o.flag, beh: o.beh, staff: near.length, crashes: crash, comm: comm ? comm.n : 0, people: comm ? comm.people : 0,
+      reports: near.length + (comm ? comm.n : 0) + crash.length, worst, steady: true};
+  });
+  for (const c of clusters) if (!spots.some(s => meters([s.lat, s.lon], [c.lat, c.lon]) < 60))
+    spots.push({id: 'c' + c.lat + c.lon, name: spotName(c.lat, c.lon), lat: c.lat, lon: c.lon, rate: null, seen: 0, flag: 0, beh: c.beh, staff: 0, crashes: [], comm: c.n, people: c.people, reports: c.n, worst: c.sev, steady: false});
+  const steady = [...spots].sort((a, b) => (b.steady - a.steady) || ((b.rate ?? -1) - (a.rate ?? -1)) || (b.reports - a.reports));
+  const all = [...spots].sort((a, b) => b.reports - a.reports);
+  steady.forEach((s, i) => s.n = i + 1);
+  return {spots, steady, all, clusters, staff: st, crashes: cr, ps};
+}
+function actions(s) {
+  const b = s.beh || {}, tot = Object.values(b).reduce((x, y) => x + y, 0) || 1, share = k => (b[k] || 0) / tot;
+  if (!s.steady) return ['Count it first'];
+  const a = [];
+  if (share('sidewalk_riding') + share('weaving_pedestrians') > 0.3) a.push('Street fix');
+  a.push('Education');
+  if (share('ran_signal_or_stop') + share('unsafe_speed') > 0.12 && s.rate > 15) a.push('Enforcement');
+  return a;
+}
+
+// ---------- map ----------
+let map, layers = {}, miniMap, reportMap;
+const ROADW = {motorway: [11, 8], trunk: [10, 7.5], primary: [9.5, 7], secondary: [9, 6.5], tertiary: [7, 5], motorway_link: [5, 3.5], trunk_link: [5, 3.5], primary_link: [5, 3.5], residential: [4, 2.6], unclassified: [4, 2.6]};
+function streetsLayer(scale = 1) {
+  const canvas = L.canvas({padding: .3});
+  const g = L.layerGroup();
+  const order = ['residential', 'unclassified', 'motorway_link', 'trunk_link', 'primary_link', 'tertiary', 'secondary', 'primary', 'trunk', 'motorway'];
+  const feats = D.streets.features;
+  L.geoJSON({type: 'FeatureCollection', features: feats.filter(f => f.properties.kind === 'park' || f.properties.kind === 'campus')}, {renderer: canvas, interactive: false,
+    style: f => ({stroke: false, fillColor: f.properties.kind === 'park' ? '#d9dfe6' : '#dce1e8', fillOpacity: 1})}).addTo(g);
+  L.geoJSON({type: 'FeatureCollection', features: feats.filter(f => f.properties.kind === 'pilot_campus')}, {renderer: canvas, interactive: false, style: {stroke: false, fillColor: '#e6edfc', fillOpacity: 1}}).addTo(g);
+  const roads = feats.filter(f => f.properties.kind === 'road').sort((a, b) => order.indexOf(a.properties.class) - order.indexOf(b.properties.class));
+  L.geoJSON({type: 'FeatureCollection', features: roads}, {renderer: canvas, interactive: false, style: f => ({color: /motorway|trunk/.test(f.properties.class) ? '#c3cad4' : '#d7dce3', weight: ROADW[f.properties.class][0] * scale, lineCap: 'round', lineJoin: 'round'})}).addTo(g);
+  L.geoJSON({type: 'FeatureCollection', features: roads}, {renderer: canvas, interactive: false, style: f => ({color: '#fff', weight: ROADW[f.properties.class][1] * scale, lineCap: 'round', lineJoin: 'round'})}).addTo(g);
+  L.geoJSON({type: 'FeatureCollection', features: feats.filter(f => f.properties.kind === 'pilot_campus')}, {renderer: canvas, interactive: false, style: {color: '#1e4fd6', weight: 2, fill: false}}).addTo(g);
+  return g;
+}
+function labelsLayer(minZoomNames) {
+  // one label per named major street, at the middle of its longest piece
+  const best = {};
+  for (const f of D.streets.features) { const p = f.properties; if (p.kind !== 'road' || !p.name || !/primary|secondary|tertiary|trunk/.test(p.class)) continue;
+    const c = f.geometry.coordinates; let len = 0; for (let i = 1; i < c.length; i++) len += meters([c[i - 1][1], c[i - 1][0]], [c[i][1], c[i][0]]);
+    if (!best[p.name] || len > best[p.name].len) best[p.name] = {len, c}; }
+  const g = L.layerGroup();
+  const short = n => n.replace('Boulevard', 'Blvd').replace('Road', 'Rd').replace('Drive', 'Dr').replace('Avenue', 'Ave').replace('Street', 'St').replace('Freeway', 'Fwy').replace(/^(North|South|East|West) /, m => m[0] + ' ');
+  for (const [name, {len, c}] of Object.entries(best)) { if (len < 250) continue;
+    const i = Math.floor(c.length / 2), a = c[Math.max(0, i - 1)], b = c[Math.min(c.length - 1, i)];
+    const mid = [(a[1] + b[1]) / 2, (a[0] + b[0]) / 2];
+    let ang = Math.atan2(-(b[1] - a[1]), (b[0] - a[0]) * Math.cos(toRad(a[1]))) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+    L.marker(mid, {interactive: false, icon: L.divIcon({className: '', iconSize: [0, 0], html: `<span style="position:absolute;transform:translate(-50%,-50%) rotate(${ang.toFixed(1)}deg);white-space:nowrap;font:600 11px var(--sans);color:#4b5565;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff">${esc(short(name))}</span>`})}).addTo(g);
+  }
+  return g;
+}
+function initMap() {
+  const school = D.schools[0];
+  map = L.map('map', {zoomSnap: .25, minZoom: 13, maxZoom: 18, attributionControl: true, scrollWheelZoom: false});
+  map.attributionControl.setPrefix(false).addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>');
+  streetsLayer().addTo(map);
+  const lbl = labelsLayer(); map.on('zoomend', () => map.getZoom() >= 14.5 ? lbl.addTo(map) : lbl.remove()); lbl.addTo(map);
+  L.circle([school.lat, school.lon], {radius: 1609, color: '#4b5565', weight: 1.5, dashArray: '6 5', fill: false, interactive: false}).addTo(map);
+  L.marker([school.lat, school.lon], {interactive: false, icon: L.divIcon({className: '', iconSize: [0, 0], html: '<span class="schooltag">Costa Mesa High</span>'})}).addTo(map);
+  map.fitBounds(L.latLng(school.lat, school.lon).toBounds(2900));
+  for (const k of ['crashes', 'posts', 'staff', 'community', 'hot']) layers[k] = L.layerGroup().addTo(map);
+  map.on('click', () => map.scrollWheelZoom.enable());
+}
+function drawMap(V) {
+  for (const g of Object.values(layers)) g.clearLayers();
+  if (S.layers.crashes) for (const c of V.crashes) L.marker([c.lat, c.lon], {icon: L.divIcon({className: '', iconSize: [14, 14], html: `<i class="sq" style="display:block;background:${SEV[c.severity][1]}"></i>`})})
+    .bindPopup(`<b>Crash record</b> · ${esc(c.datetime.slice(0, 10))}<br>${sevHTML(c.severity)}<br><span class="small">${esc(c.place_text)}. Simulated; stands in for state CCRS data.</span>`).addTo(layers.crashes);
+  if (S.layers.staff) for (const r of V.staff) L.marker([r.lat, r.lon], {icon: L.divIcon({className: '', iconSize: [10, 10], html: `<i class="stf" style="display:block;background:${SEV[r.severity][1]}"></i>`})})
+    .bindPopup(`<b>Staff report</b> · ${esc(r.spot)}<br>${r.behaviors.map(b => esc(BEH[b])).join(', ')}<br>${sevHTML(r.severity)}`).addTo(layers.staff);
+  if (S.layers.posts) for (const p of D.posts) L.marker([p.lat, p.lon], {zIndexOffset: -100, icon: L.divIcon({className: '', iconSize: [14, 14], html: '<i class="dia" style="display:block;margin:0 auto"></i>'})}).bindTooltip(`Guard post · ${esc(p.name)}`).addTo(layers.posts);
+  const list = S.rank === 'steady' ? V.steady : V.all;
+  for (const s of V.spots) {
+    if (!s.steady && !S.layers.community) continue;
+    const size = s.steady ? Math.round(22 + Math.min(1, s.rate / 30) * 22) : Math.round(22 + Math.min(1, s.comm / 40) * 16);
+    const html = s.steady ? `<div class="pin" style="width:${size}px;height:${size}px;background:${SEV[s.worst][1]};color:${SEV[s.worst][2]}">${s.n}</div>` : `<div class="cpin" style="width:${size}px;height:${size}px">${s.comm}</div>`;
+    L.marker([s.lat, s.lon], {riseOnHover: true, zIndexOffset: s.steady ? 500 : 300, keyboard: true, title: s.name, icon: L.divIcon({className: '', iconSize: [size, size], html})})
+      .on('click', () => selectSpot(s.id)).addTo(layers.hot);
+  }
+}
+
+// ---------- city view ----------
+function renderCity() {
+  const V = buildSpots(); renderCity.V = V; drawMap(V);
+  const list = S.rank === 'steady' ? V.steady : V.all;
+  $('#rankNote').textContent = S.rank === 'steady' ? 'Per 100 riders' : 'Raw reports';
+  $('#spotList').innerHTML = list.map(s => `<li><button type="button" class="spot ${S.sel === s.id ? 'sel' : ''}" data-id="${esc(s.id)}">
+    ${s.steady ? `<span class="sev"><b style="background:${SEV[s.worst][1]};color:${SEV[s.worst][2]};border-radius:50%">${s.n}</b></span>` : `<span class="sev"><b style="background:#fff;border:1.5px dashed #4b5565;color:#4b5565;border-radius:50%">–</b></span>`}
+    <span style="flex:1;display:flex;flex-direction:column;gap:4px"><span style="font-weight:600">${esc(s.name)}</span>
+    <span class="small">${s.steady ? `<span class="num" style="color:var(--ink)">${fmt(s.rate, 1)}</span> per 100 riders · ` : 'No steady observer yet · '}${s.reports} report${s.reports === 1 ? '' : 's'}${s.comm ? ` (${s.comm} community from ${s.people} people)` : ''}</span>
+    <span class="acts">${actions(s).map(a => `<span>${a}</span>`).join('')}</span></span></button></li>`).join('');
+  // equity check
+  const top3 = arr => arr.slice(0, 3).map(s => s.name);
+  const a = top3(V.steady), b = top3(V.all), moved = b.filter(n => !a.includes(n));
+  const commOnly = V.all.slice(0, 3).filter(s => !s.steady);
+  $('#equity').innerHTML = `<div class="row between"><h3>Equity check</h3><span class="tag">Before any enforcement</span></div>
+    <p>${moved.length ? `Ranked by raw reports, <b>${moved.length} of the top 3</b> change. ${commOnly.length ? `${commOnly.map(s => esc(s.name)).join(' and ')} ${commOnly.length > 1 ? 'are' : 'is'} driven by community reports from ${commOnly.map(s => s.people).join(' and ')} people, with no guard or staff count yet.` : ''}` : 'Steady-observer rates and raw reports agree on the top 3 this period.'}</p>
+    <div class="grid2"><div><p class="label">By guard and staff rate</p><ol class="small" style="padding-left:18px;margin:6px 0 0;color:var(--ink)">${a.map(n => `<li>${esc(n)}</li>`).join('')}</ol></div>
+    <div><p class="label">By raw reports</p><ol class="small" style="padding-left:18px;margin:6px 0 0">${b.map(n => `<li>${esc(n)}</li>`).join('')}</ol></div></div>
+    <p class="small">Every enforcement idea ships next to a street fix and an education option. Send a guard or staff count to a community-only corner before acting on it.</p>`;
+  renderSpotDetail();
+}
+function selectSpot(id) { S.sel = id; renderCity(); const el = $('#spotDetail'); if (el && innerWidth < 1200) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+function weekly(postId) {
+  const weeks = []; const start = new Date('2026-09-21T00:00:00-07:00');
+  for (const t of tallies()) { if (t.post_id !== postId) continue; const w = Math.floor((new Date(t.date + 'T12:00:00-08:00') - start) / 6048e5);
+    weeks[w] = weeks[w] || [0, 0]; weeks[w][0] += flagged(t.counts); weeks[w][1] += t.ebikes_seen_approx; }
+  return [...weeks].map((w, i) => w ? {i, label: new Date(start.getTime() + i * 6048e5).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}), v: 100 * w[0] / w[1]} : null).filter(Boolean);
+}
+function lineChart(el, series, markerIdx, markerText) {
+  const draw = () => {
+    const W = el.clientWidth || 700, H = 260, L0 = 40, R = 170, T = 16, B = 30, pw = W - L0 - R, ph = H - T - B;
+    const n = Math.max(...series.map(s => s.pts.length)), ymax = Math.max(30, ...series.flatMap(s => s.pts.map(p => p.v))) * 1.1;
+    const X = i => L0 + pw * i / Math.max(1, n - 1), Y = v => T + ph * (1 - v / ymax);
+    let g = '';
+    for (let v = 0; v <= ymax; v += 10) g += `<line x1="${L0}" x2="${L0 + pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d7dce3"/><text x="${L0 - 8}" y="${Y(v) + 4}" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#4b5565">${v}</text>`;
+    series[0].pts.forEach((p, i) => { if (i % 2 === 0) g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#4b5565">${p.label}</text>`; });
+    if (markerIdx != null) g += `<line x1="${X(markerIdx)}" x2="${X(markerIdx)}" y1="${T}" y2="${T + ph}" stroke="#0f1724" stroke-dasharray="4 4"/><text x="${X(markerIdx) + 6}" y="${T + 12}" font-size="12" font-weight="600" fill="#0f1724">${esc(markerText)}</text>`;
+    const ends = series.map(s => Y(s.pts[s.pts.length - 1].v)); if (ends.length === 2 && Math.abs(ends[0] - ends[1]) < 16) { const mid = (ends[0] + ends[1]) / 2, up = ends[0] <= ends[1] ? 0 : 1; ends[up] = mid - 8; ends[1 - up] = mid + 8; }
+    for (const [si, s] of series.entries()) { const pts = s.pts.map((p, i) => `${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
+      g += `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="${s.w}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (!s.dash) g += s.pts.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.v)}" r="4" fill="${s.color}" stroke="#fff" stroke-width="2"><title>${p.label}: ${fmt(p.v, 1)} per 100 riders</title></circle>`).join('');
+      const last = s.pts[s.pts.length - 1]; g += `<text x="${X(s.pts.length - 1) + 10}" y="${ends[si] + 4}" font-size="12" font-weight="600" fill="#0f1724">${esc(s.name)} · ${fmt(last.v, 0)}</text>`; }
+    el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Unsafe moves per 100 riders by week">${g}</svg>`;
+  };
+  draw(); if (!el._ro) { el._ro = new ResizeObserver(draw); el._ro.observe(el); }
+}
+function renderSpotDetail() {
+  const el = $('#spotDetail'), V = renderCity.V; const s = V.spots.find(x => x.id === S.sel);
+  if (!s) { el.innerHTML = `<p class="small">Click a spot on the map or in the list to see its evidence: weekly rates, what was seen, crash records and a summary you can paste into a Safe Routes or state traffic-safety grant application.</p>`; return; }
+  const beh = Object.entries(s.beh || {}).sort((a, b) => b[1] - a[1]).slice(0, 6), mx = Math.max(1, ...beh.map(b => b[1]));
+  const sum = `${s.name}, near Costa Mesa High (Newport-Mesa USD). ${s.steady ? `Crossing guards counted ${fmt(s.rate, 1)} unsafe moves per 100 e-bike riders over ${{week: 'the last week', month: 'the last month', all: 'the semester'}[S.win]} (about ${s.seen} riders). ` : ''}Top behaviors: ${beh.slice(0, 3).map(b => BEH[b[0]].toLowerCase()).join(', ')}. ${s.crashes.length ? `${s.crashes.length} e-bike crash record(s) at this corner. ` : ''}Suggested: ${actions(s).join(', ').toLowerCase()}. Demo data, simulated.`;
+  el.innerHTML = `<div class="row between"><div><p class="label">Spot evidence</p><h2>${esc(s.name)}</h2></div><div class="row">${sevHTML(s.worst)}<span class="small">worst seen</span><span class="tag sim">Simulated</span></div></div>
+   <div style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px" class="spotg">
+    <div>${s.steady ? `<p class="small">Unsafe moves per 100 riders by week at this guard post${s.id === 'post-04' ? ', against Harbor Blvd &amp; Fair Dr, a nearby corner with no change' : ''}.</p><div id="chart"></div>` : `<div class="banner"><div><p style="font-weight:600">No steady observer here yet</p><p class="small">${s.comm} community reports from ${s.people} people. Ask the guard contractor or campus staff for a two-week count before acting.</p></div></div>`}</div>
+    <div style="display:flex;flex-direction:column;gap:12px"><div><p class="label">What was seen</p><div class="bars">${beh.map(([k, v]) => `<div><span>${esc(BEH[k])}</span><i style="width:${100 * v / mx}%"></i><span class="num">${v}</span></div>`).join('')}</div></div>
+     <p class="small">${s.staff} staff report${s.staff === 1 ? '' : 's'} nearby · ${s.comm} community report${s.comm === 1 ? '' : 's'} · ${s.crashes.length} crash record${s.crashes.length === 1 ? '' : 's'}</p>
+     <div class="acts">${actions(s).map(a => `<span>${a}</span>`).join('')}</div>
+     <button class="btn primary" type="button" id="copySum">Copy summary for a grant application</button></div></div>`;
+  $('#copySum').onclick = () => navigator.clipboard.writeText(sum).then(() => toast('Summary copied.'), () => toast('Copy failed: select the text in the brief instead.'));
+  if (s.steady) { const series = [{name: 'This corner', pts: weekly(s.id), color: '#0f1724', w: 2.5}];
+    if (s.id === 'post-04') series.push({name: 'Harbor & Fair', pts: weekly('post-05'), color: '#4b5565', w: 2, dash: '6 5'});
+    lineChart($('#chart'), series, s.id === 'post-04' ? 6 : null, 'Permit pilot starts'); }
+}
+
+// ---------- brief ----------
+function renderBrief() {
+  const cur = postStats(windowDays('week')), prev = postStats(prevWeekDays());
+  const days = [...windowDays('week')].sort(), pd = [...prevWeekDays()];
+  $('#briefWeek').textContent = new Date(days[0] + 'T12:00:00-08:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) + '–' + new Date(days[days.length - 1] + 'T12:00:00-08:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+  const tot = o => Object.values(o).reduce((a, x) => ({seen: a.seen + x.seen, flag: a.flag + x.flag, near: a.near + x.near}), {seen: 0, flag: 0, near: 0});
+  const c = tot(cur), p = tot(prev), rc = 100 * c.flag / c.seen, rp = 100 * p.flag / p.seen;
+  const stW = staff().filter(r => windowDays('week').has(r.datetime.slice(0, 10))), stP = staff().filter(r => pd.includes(r.datetime.slice(0, 10)));
+  const kind = (d, goodWhenDown) => Math.abs(d) < 0.05 ? 'same' : (d < 0) === goodWhenDown ? 'better' : 'worse';
+  const dir = d => Math.abs(d) < 0.05 ? 'flat' : d > 0 ? 'up' : 'down';
+  const k = (label, num, d, word, rest, goodDown, neutral) => `<div class="kpi"><p class="label">${label}</p><p class="num">${num}</p>${chg(neutral ? 'same' : kind(d, goodDown), dir(d), word, rest)}</div>`;
+  const nearC = c.near + stW.filter(r => r.severity !== 'nuisance').length, nearP = p.near + stP.filter(r => r.severity !== 'nuisance').length;
+  $('#kpis').innerHTML = k('E-bikes counted', c.seen, c.seen - p.seen, (c.seen >= p.seen ? 'Up ' : 'Down ') + Math.abs(c.seen - p.seen), `from ${p.seen}`, true, true)
+    + k('Unsafe moves per 100 riders', fmt(rc, 1), rc - rp, Math.abs(rc - rp) < .05 ? 'Same' : rc < rp ? 'Better' : 'Worse', `from ${fmt(rp, 1)} last week`, true)
+    + k('Near misses', nearC, nearC - nearP, nearC === nearP ? 'Same' : nearC < nearP ? 'Better' : 'Worse', `from ${nearP} last week`, true)
+    + k('Staff reports', stW.length, stW.length - stP.length, stW.length === stP.length ? 'Same' : (stW.length > stP.length ? 'Up ' : 'Down ') + Math.abs(stW.length - stP.length), `from ${stP.length}`, true, true);
+  const rows = D.posts.map(po => { const a = cur[po.post_id], b = prev[po.post_id]; const top = Object.entries(a.beh).filter(([x]) => !NEAR.includes(x)).sort((x, y) => y[1] - x[1])[0];
+    const amR = a.am[1] ? 100 * a.am[0] / a.am[1] : 0, pmR = a.pm[1] ? 100 * a.pm[0] / a.pm[1] : 0;
+    return {po, a, b, d: a.rate - b.rate, top: top ? BEH[top[0]] : '—', peak: pmR >= amR ? 'Pickup (pm)' : 'Drop-off (am)', amR, pmR, worst: a.near ? 'near_miss' : 'nuisance'}; }).sort((x, y) => y.a.rate - x.a.rate);
+  $('#briefTable').innerHTML = `<thead><tr><th style="width:4%">#</th><th style="width:30%">Spot</th><th style="width:16%">Peak</th><th style="width:20%">Main behavior</th><th class="r" style="width:12%">Per 100</th><th style="width:18%">vs last week</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td class="num" style="color:var(--graphite)">${i + 1}</td><th scope="row" style="font-weight:600">${esc(r.po.name)}<br>${sevHTML(r.worst)}</th><td>${r.peak}</td><td>${esc(r.top)}</td><td class="r num" style="font-size:16px">${fmt(r.a.rate, 1)}</td><td>${Math.abs(r.d) < 0.5 ? chg('same', 'flat', 'Same') : r.d < 0 ? chg('better', 'down', 'Better', fmt(-r.d, 1) + ' fewer') : chg('worse', 'up', 'Worse', fmt(r.d, 1) + ' more')}</td></tr>`).join('')}</tbody>`;
+  const mx = Math.max(...rows.flatMap(r => [r.amR, r.pmR]));
+  $('#ampm').innerHTML = rows.map(r => `<span style="font-weight:600">${esc(r.po.name)}</span><span class="b" title="Morning ${fmt(r.amR, 1)}, afternoon ${fmt(r.pmR, 1)}"><i style="width:${100 * r.amR / mx}%;background:var(--control)"></i><i style="width:${100 * r.pmR / mx}%;background:var(--ink)"></i></span>`).join('');
+  const worst = rows[0], best = [...rows].sort((x, y) => x.d - y.d)[0];
+  $('#briefLine').textContent = `${worst.po.name} had the most unsafe riding this week (${fmt(worst.a.rate, 1)} per 100 riders, mostly ${worst.top.toLowerCase()} at ${worst.peak.toLowerCase().replace(' (pm)', '').replace(' (am)', '')}). ${best.d < -0.5 ? (best === worst ? `It still improved: ${fmt(-best.d, 1)} fewer per 100 riders than last week.` : `${best.po.name} improved the most: ${fmt(-best.d, 1)} fewer per 100 riders than last week.`) : 'No spot improved much.'}`;
+  $('#stand').innerHTML = rows.slice(0, 2).map(r => `<li><b>${r.peak}</b>: ${esc(r.po.name)}. ${esc(r.top)} is the main problem${r.pmR > r.amR ? ' after school' : ' before school'}.</li>`).join('') + '<li>Keep the walk-your-bike reminder at the front gate.</li>';
+  const ok = Math.round(10 - rc / 10); $('#parentMsg').textContent = `“About ${ok} in 10 of our riders passed the crossing guards with nothing flagged this week. Thank you. The tricky spot is ${worst.po.name} at ${worst.peak.startsWith('Pickup') ? 'pickup' : 'drop-off'}: please remind your rider to walk the crosswalk there.”`;
+  const city = rows.find(r => /Sidewalk|Weaving/.test(r.top)) || rows[0];
+  $('#cityAsk').innerHTML = `<b>${esc(city.po.name)}:</b> ${esc(city.top.toLowerCase())} is the main behavior, which points to a street fix (a protected or marked bike route) more than enforcement.`;
+  $('#openEvidence').onclick = () => { S.sel = city.po.post_id; };
+  const fu = followups(); $('#fuSummary').textContent = `${fu.filter(f => f.status !== 'closed').length} open, ${fu.filter(f => f.ack).length} parent replied. Only district staff can open these.`;
+  renderBrief.text = `Costa Mesa High weekly brief, ${$('#briefWeek').textContent}\n${$('#briefLine').textContent}\nWhere to stand: ${[...$('#stand').children].map(li => li.textContent).join(' ')}\nParent message: ${$('#parentMsg').textContent}\nAsk the city: ${$('#cityAsk').textContent}\n(Demo data, simulated.)`;
+}
+
+// ---------- field ----------
+const SAMPLE = 'About thirty-five e-bikes this afternoon. Four rode on the north sidewalk, one came the wrong way on Fair. Maybe three without helmets. Two cut across against the light, and a car had to brake hard for one of them.';
+const NUMW = {one: 1, a: 1, an: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, couple: 2, few: 3};
+function words2num(s) { s = s.toLowerCase().replace(/-/g, ' '); const m = s.match(/\b(\d+)\b/); if (m) return +m[1]; let t = 0, hit = false; for (const w of s.split(/\s+/)) if (w in NUMW) { t += NUMW[w]; hit = true; } return hit ? t : null; }
+const RULES = [['near_miss_vehicle', /(car|truck|driver|van)[^.]*?(brake|swerve|almost|nearly|close call)|(almost|nearly) (got )?hit by a car|close call with a car/], ['near_miss_pedestrian', /(almost|nearly) (hit|clipped) (a |an |the )?(kid|student|walker|pedestrian|child)/], ['near_miss_guard', /(almost|nearly) (hit|clipped) me/],
+  ['sidewalk_riding', /sidewalk/], ['wrong_way', /wrong way/], ['no_helmet', /helmet/], ['ran_signal_or_stop', /(light|signal|stop sign|red)/], ['unsafe_speed', /(too fast|speeding|flying)/], ['weaving_pedestrians', /(weav|cut through the crowd|between walkers)/], ['double_riding', /(two on one|double|passenger)/], ['group_riding', /(group|pack)/], ['emoto_seen', /(e-?moto|motorcycle|dirt bike)/]];
+function localParse(text) {
+  const counts = {}, heard = {}; let seen = null;
+  for (const raw of text.split(/[.;!?]|,\s*(?:and\s+|but\s+)?/)) { const s = raw.trim(), lo = s.toLowerCase(); if (!s) continue;
+    if (seen == null && /(e-?bikes?|bikes|riders)/.test(lo) && /(about|around|maybe|roughly|\d|thirty|twenty|forty|fifty)/.test(lo) && !RULES.some(([, re]) => re.test(lo))) { seen = words2num(lo); heard._seen = s; continue; }
+    for (const [k, re] of RULES) if (re.test(lo)) { const n = /\b(no|none|nobody)\b/.test(lo) && !/without/.test(lo) ? 0 : (words2num(lo.split(re)[0] + ' ' + (lo.match(re) || [''])[0]) ?? 1); if (n > 0) { counts[k] = (counts[k] || 0) + n; heard[k] = s.slice(0, 60); } break; }
+  }
+  return {source: 'built-in parser', ebikes_seen_approx: seen, counts, heard, notes: ''};
+}
+let parsed = null;
+function renderCounts() {
+  const keys = Object.keys(parsed.counts); $('#seenOut').textContent = parsed.ebikes_seen_approx ?? '—';
+  $('#tallySource').textContent = parsed.source === 'claude' ? 'What Claude heard' : 'What we heard (built-in parser)';
+  $('#countList').innerHTML = (keys.length ? keys : []).map(k => `<li><div style="flex:1"><p style="font-weight:600">${esc(BEH[k])}</p>${parsed.heard[k] ? `<p class="small">“${esc(parsed.heard[k])}”</p>` : ''}</div>
+    <span class="stepper"><button type="button" data-k="${k}" data-d="-1" aria-label="One fewer ${esc(BEH[k])}">−</button><output>${parsed.counts[k]}</output><button type="button" data-k="${k}" data-d="1" aria-label="One more ${esc(BEH[k])}">+</button></span></li>`).join('') || '<li class="small">Nothing to count was heard. Add details to the note and try again.</li>';
+  $('#tallyOut').classList.remove('hide');
+}
+async function parseTally(e) {
+  e.preventDefault(); const text = $('#tText').value.trim(); if (!text) return; const btn = $('#parseBtn'); btn.disabled = true; btn.textContent = 'Reading the note…';
+  try { const r = await fetch('/api/tally', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({text, post: $('#tPost').selectedOptions[0].text, shift: $('#tShift').value})});
+    if (!r.ok) throw new Error(r.status); parsed = await r.json(); }
+  catch (err) { parsed = localParse(text); }
+  btn.disabled = false; btn.textContent = 'Turn into counts'; renderCounts();
+}
+function saveTally() {
+  if (!parsed) return; const date = DAYS[DAYS.length - 1];
+  const t = {id: 'tally-me-' + Date.now(), post_id: $('#tPost').value, date, shift: $('#tShift').value, ebikes_seen_approx: parsed.ebikes_seen_approx || 20, counts: {...parsed.counts}, notes: parsed.notes || '', input: 'text', transcript: $('#tText').value.slice(0, 600), simulated: true, mine: true};
+  S.myTallies.push(t); store.set('myTallies', S.myTallies); parsed = null; $('#tallyOut').classList.add('hide');
+  toast(`Tally saved for ${esc($('#tPost').selectedOptions[0].text)}. <a href="#city">See it on the map</a>`); renderAll();
+}
+const SPOTS = {'front gate': [-255, 40], 'bike racks': [-150, -60], 'Fairview Rd crosswalk': [-290, 175], 'student lot': [-60, -250]};
+function sendStaff(e) {
+  e.preventDefault(); const sch = D.schools[0], [east, south] = SPOTS[S.staffSel.spot];
+  const lat = +(sch.lat - south / 110540).toFixed(5), lon = +(sch.lon + east / (111320 * Math.cos(toRad(sch.lat)))).toFixed(5);
+  const id = 'sr-me-' + Date.now(), sticker = $('#sSticker').value.replace(/\D/g, '').slice(0, 6);
+  const now = new Date(), stamp = DAYS[DAYS.length - 1] + 'T' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':00-08:00';
+  S.myStaff.push({id, school_id: 'cmhs', spot: S.staffSel.spot, lat, lon, datetime: stamp, behaviors: [...S.staffSel.beh], severity: S.staffSel.sev, has_sticker_followup: !!sticker, reporter_role: 'campus_supervisor', simulated: true, mine: true});
+  store.set('myStaff', S.myStaff);
+  if (sticker) { const fu = followups(); const prior = fu.filter(f => f.sticker === sticker && f.status !== 'closed').length;
+    fu.unshift({id, sticker, spot: S.staffSel.spot, when: stamp, beh: [...S.staffSel.beh], sev: S.staffSel.sev, step: Math.min(4, prior + 1), status: 'notice sent', ack: false}); S.followups = fu; store.set('followups', fu); }
+  $('#sSticker').value = ''; renderAll();
+  toast(sticker ? `Report sent. The sticker went to the district only, and a private note went to the family. <a href="#parents">See the parent's note</a>` : 'Report sent. <a href="#city">See it on the map</a>');
+}
+function chipGroup(el, opts, getSel, setSel, multi) {
+  el.innerHTML = opts.map(([v, l]) => `<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="false">${esc(l)}</button>`).join('');
+  const paint = () => el.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', multi ? getSel().includes(b.dataset.v) : getSel() === b.dataset.v));
+  el.onclick = e => { const b = e.target.closest('.chip'); if (!b) return; const v = b.dataset.v;
+    if (multi) { const cur = getSel(); setSel(cur.includes(v) ? cur.filter(x => x !== v) : cur.concat(v)); } else setSel(v); paint(); };
+  paint();
+}
+
+// ---------- parents ----------
+function followups() {
+  if (!S.followups) S.followups = [{id: 'sr-demo-1', sticker: '0388', spot: 'Fairview Rd crosswalk', when: '2026-12-08T15:10:00-08:00', beh: ['wrong_way'], sev: 'nuisance', step: 2, status: 'course to book', ack: false},
+    {id: 'sr-demo-2', sticker: '0412', spot: 'front gate', when: '2026-12-09T07:48:00-08:00', beh: ['sidewalk_riding'], sev: 'near_miss', step: 1, status: 'notice sent', ack: true}];
+  return S.followups;
+}
+function renderParents() {
+  const f = followups()[0]; const when = new Date(f.when);
+  const ladder = [['Private note to you', 'Nothing goes on a record.'], ['Refresher course', 'A second report this semester. One short course with a parent; still no record.'], ['Permit paused', 'Two weeks off the e-bike, then a check-in.'], ['Permit revoked', 'For repeat or dangerous riding.']];
+  $('#notice').innerHTML = `<p class="label">Costa Mesa High School</p><h2 id="h-notice" style="font-size:21px">A note about your student’s e-bike permit</h2>
+    <div class="card" style="padding:14px;gap:10px"><p><b>${when.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'})} at ${when.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'}).toLowerCase()}</b>, a campus supervisor saw a bike with your student’s permit sticker ${esc(f.beh.map(b => BEH[b].toLowerCase()).join(' and '))} by the ${esc(f.spot)}.</p><div class="row">${sevHTML(f.sev)}<span class="tag sim">Simulated</span></div></div>
+    <h3>Where this stands</h3><ol class="ladder">${ladder.map(([t, s], i) => `<li class="${i + 1 === f.step ? 'cur' : ''}"><b>${i + 1}</b><span>${t}${i + 1 === f.step ? `<br><span class="small">You are here. ${s}</span>` : ''}</span></li>`).join('')}</ol>
+    <div class="card" style="padding:14px;gap:4px"><p class="label">Tonight</p><p>A short, calm talk. Ride in the street or bike lane, then walk the bike through the gate.</p></div>
+    <button class="btn primary block" type="button" id="ackBtn" ${f.ack ? 'disabled' : ''}>${f.ack ? 'Thanks, the school knows you talked' : 'We talked it over'}</button><a class="btn block" href="https://web.nmusd.us/" rel="noopener">Contact the school office</a>
+    <p class="small" style="text-align:center">Only you and the district see this. Other parents never do.</p>`;
+  $('#ackBtn').onclick = () => { f.ack = true; store.set('followups', S.followups); renderParents(); renderDistrict(); };
+  // digest
+  const days = windowDays('month'), prevM = new Set(DAYS.slice(-40, -20)), cur = Object.values(postStats(days)), pv = Object.values(postStats(prevM));
+  const r = a => 100 * a.reduce((s, x) => s + x.flag, 0) / a.reduce((s, x) => s + x.seen, 0);
+  const now10 = Math.round(10 - r(cur) / 10), was10 = Math.round(10 - r(pv) / 10);
+  const V = buildSpots(); const top = V.steady.filter(s => s.steady).slice(0, 3);
+  $('#digest').innerHTML = `<p class="label">Costa Mesa High · monthly digest</p><h2 id="h-digest" style="font-size:21px">This month on the way to school</h2>
+    <div class="card" style="padding:14px;gap:6px"><p class="row" style="flex-wrap:nowrap;gap:12px"><span class="num" style="font-size:30px;line-height:36px;flex:none">${now10} in 10</span><span>riders passed the crossing guards with nothing flagged</span></p>
+    <p class="small">${now10 > was10 ? `Up from ${was10} in 10 last month. ` : now10 === was10 ? 'Same as last month. ' : `Down from ${was10} in 10 last month. `}Counted by crossing guards and campus staff.</p></div>
+    <div id="miniMap"></div>
+    <ol style="margin:0;padding:0;list-style:none">${top.map(s => `<li class="row" style="flex-wrap:nowrap;align-items:flex-start;padding:8px 0;border-top:1px solid var(--rule)"><span class="sev"><b style="background:${SEV[s.worst][1]};color:${SEV[s.worst][2]};border-radius:50%">${s.n}</b></span><span><b>${esc(s.name)}</b><br><span class="small">${esc(BEH[Object.entries(s.beh).filter(([k]) => !NEAR.includes(k)).sort((a, b) => b[1] - a[1])[0]?.[0]] || 'Mixed')}, mostly ${s.post && postStats(days)[s.id].pm[0] > postStats(days)[s.id].am[0] ? 'after school' : 'before school'}.</span></span></li>`).join('')}</ol>
+    <div class="card" style="padding:14px;gap:4px"><p class="label">What the school is doing</p><p>A supervisor now stands at the Fairview crosswalk at pickup.</p></div>`;
+  if (miniMap) miniMap.remove();
+  miniMap = L.map('miniMap', {zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, attributionControl: true});
+  miniMap.attributionControl.setPrefix(false).addAttribution('© OpenStreetMap contributors'); streetsLayer(.7).addTo(miniMap);
+  miniMap.fitBounds(L.latLngBounds(top.map(s => [s.lat, s.lon])).pad(.35));
+  for (const s of top) L.marker([s.lat, s.lon], {interactive: false, icon: L.divIcon({className: '', iconSize: [24, 24], html: `<div class="pin" style="width:24px;height:24px;font-size:12px;background:${SEV[s.worst][1]}">${s.n}</div>`})}).addTo(miniMap);
+}
+function renderReportMap() {
+  const opt = INTERSECTIONS.find(i => i.name === $('#cSpot').value) || INTERSECTIONS[0];
+  if (!reportMap) { reportMap = L.map('reportMap', {zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false});
+    reportMap.attributionControl.setPrefix(false).addAttribution('© OpenStreetMap contributors'); streetsLayer(.8).addTo(reportMap); reportMap._pin = L.layerGroup().addTo(reportMap); }
+  reportMap.setView([opt.lat, opt.lon], 16); reportMap._pin.clearLayers();
+  L.circleMarker([opt.lat, opt.lon], {radius: 22, stroke: false, fillColor: '#1e4fd6', fillOpacity: .15}).addTo(reportMap._pin);
+  L.circleMarker([opt.lat, opt.lon], {radius: 8, color: '#fff', weight: 3, fillColor: '#1e4fd6', fillOpacity: 1}).addTo(reportMap._pin);
+}
+function sendCommunity(e) {
+  e.preventDefault(); const opt = INTERSECTIONS.find(i => i.name === $('#cSpot').value); if (!opt) return;
+  const bucket = DAYS[DAYS.length - 1] + (S.commSel.when === 'This afternoon' ? ' pm' : ' am');
+  S.myComm.push({id: 'cr-me-' + Date.now(), lat: opt.lat, lon: opt.lon, snapped_to: 'intersection', time_bucket: bucket, behaviors: [...S.commSel.beh], severity: 'nuisance', reporter_type: 'parent', reporter_id: 'me', simulated: true, mine: true});
+  store.set('myComm', S.myComm); toast(`Thanks. Your report at ${esc(opt.name)} is held for 48 hours and shows once 5 reports from 3 people agree.`);
+}
+
+// ---------- district ----------
+function renderDistrict() {
+  const fu = followups(), steps = ['Note', 'Course', 'Paused', 'Revoked'];
+  $('#fuTable').innerHTML = `<thead><tr><th style="width:11%">Sticker</th><th style="width:20%">School · spot</th><th style="width:13%">Seen</th><th style="width:17%">What</th><th style="width:11%">Severity</th><th style="width:9%">Step</th><th style="width:9%">Parent</th><th class="r" style="width:10%">Action</th></tr></thead><tbody>${fu.map((f, i) => {
+    const when = new Date(f.when), act = f.status === 'closed' ? 'Reopen' : f.step === 1 ? (f.ack ? 'Close' : 'Resend note') : 'Book course';
+    return `<tr><th scope="row" class="num" style="font-size:15px;white-space:nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-1px;margin-right:4px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>${esc(f.sticker)}</th><td>Costa Mesa High · ${esc(f.spot)}</td><td class="num" style="font-size:13px">${when.toLocaleDateString('en-US', {month: 'short', day: 'numeric'})} · ${when.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'}).toLowerCase()}</td><td>${esc(f.beh.map(b => BEH[b]).join(', '))}</td><td>${sevHTML(f.sev, false)}</td><td>${f.step} · ${steps[f.step - 1]}</td><td>${f.ack ? 'Replied' : 'No reply yet'}</td><td class="r"><button class="btn ${act === 'Book course' ? 'primary' : ''}" type="button" data-i="${i}" style="width:128px">${act}</button></td></tr>`; }).join('')}</tbody>`;
+  $('#fuTable').onclick = e => { const b = e.target.closest('button[data-i]'); if (!b) return; const f = fu[+b.dataset.i];
+    if (b.textContent === 'Close') f.status = 'closed'; else if (b.textContent === 'Reopen') f.status = 'open'; else if (b.textContent === 'Book course') { f.status = 'course booked'; toast('Refresher course booked; the family gets a private note with dates.'); } else toast('Private note sent again.');
+    store.set('followups', fu); renderDistrict(); };
+}
+
+// ---------- policies ----------
+let polFilter = 'all';
+function renderPolicies() {
+  const P = D.policies, yn = v => v === true ? '<b>✓ Yes</b>' : v === false ? 'No' : '<span style="color:var(--graphite)">Not found</span>';
+  const n = f => P.filter(f).length;
+  $('#polChecked').textContent = 'Checked ' + new Date((P[0].last_checked || '2026-12-12') + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
+  $('#polKpis').innerHTML = [['Full K–8 ban', n(p => p.k8_ebike_ban === true)], ['Permit required', n(p => p.permit_required === true)], ['Course required', n(p => p.course_required === true)], ['Parent must attend', n(p => p.parent_attendance_required === true)], ['Nothing district-wide', n(p => ['k8_ebike_ban', 'permit_required', 'course_required', 'parent_attendance_required'].every(k => p[k] == null))]]
+    .map(([l, v]) => `<div class="kpi"><p class="label">${l}</p><p class="num">${v}</p></div>`).join('');
+  const fl = [['all', 'All 28'], ['ban', 'Has a K–8 ban'], ['parent', 'Parent must attend'], ['none', 'Nothing found']];
+  $('#polFilters').innerHTML = fl.map(([v, l]) => `<button class="chip" type="button" data-f="${v}" aria-pressed="${polFilter === v}">${l}</button>`).join('');
+  const q = $('#polSearch').value.trim().toLowerCase();
+  const rows = P.filter(p => (!q || (p.district + ' ' + p.cities.join(' ')).toLowerCase().includes(q)) && (polFilter === 'all' || (polFilter === 'ban' && p.k8_ebike_ban) || (polFilter === 'parent' && p.parent_attendance_required) || (polFilter === 'none' && ['k8_ebike_ban', 'permit_required', 'course_required', 'parent_attendance_required'].every(k => p[k] == null))))
+    .sort((a, b) => a.district.localeCompare(b.district));
+  const short = d => d.replace('Unified School District', 'USD').replace('Joint Union High School District', 'JUHSD').replace('Union High School District', 'UHSD').replace('City School District', 'City SD').replace('Elementary School District', 'ESD').replace('School District', 'SD');
+  $('#polTable').innerHTML = `<thead><tr><th style="width:24%">District</th><th style="width:9%">K–8 ban</th><th style="width:22%">E-bikes allowed</th><th style="width:8%">Permit</th><th style="width:8%">Course</th><th style="width:10%">Parent attends</th><th style="width:9%">Confidence</th><th class="r" style="width:10%">Sources</th></tr></thead><tbody>${rows.map(p => `<tr ${/Newport/.test(p.district) ? 'style="background:var(--tint)"' : ''}><th scope="row" style="font-weight:600">${esc(short(p.district))}<br><span class="small" style="font-weight:400">${esc(p.cities.slice(0, 2).join(', '))}${p.cities.length > 2 ? '…' : ''}</span></th>
+    <td>${yn(p.k8_ebike_ban)}</td><td>${p.ebikes_allowed_grades ? esc(p.ebikes_allowed_grades.split(/ \(|;/)[0]) : '<span style="color:var(--graphite)">Not found</span>'}</td><td>${yn(p.permit_required)}</td><td>${yn(p.course_required)}</td><td>${yn(p.parent_attendance_required)}</td><td>${esc(p.confidence)}</td>
+    <td class="r">${p.sources.slice(0, 2).map((s, i) => `<a href="${esc(s.url)}" title="${esc(s.title)}" rel="noopener">${i + 1}</a>`).join(' · ')}${p.sources.length > 2 ? ` <span class="small">+${p.sources.length - 2}</span>` : ''}</td></tr>`).join('') || '<tr><td colspan="8">No districts match.</td></tr>'}</tbody>`;
+}
+
+// ---------- shell ----------
+const VIEWS = ['about', 'city', 'brief', 'field', 'parents', 'district', 'policies'];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'about';
+  for (const x of VIEWS) $('#v-' + x).classList.toggle('on', x === v);
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-current', t.getAttribute('href') === '#' + v ? 'page' : 'false'));
+  if (v === 'city') { map.invalidateSize(); if (!map._fitted) { map.fitBounds(L.latLng(D.schools[0].lat, D.schools[0].lon).toBounds(2900)); map._fitted = true; } renderCity(); } if (v === 'parents') { renderParents(); renderReportMap(); } if (v === 'brief') renderBrief(); if (v === 'district') renderDistrict();
+  scrollTo(0, 0);
+}
+function renderAll() { renderCity(); renderBrief(); renderDistrict(); if ($('#v-parents').classList.contains('on')) renderParents(); }
+function segs() {
+  for (const [id, key, attr] of [['#winSeg', 'win', 'w'], ['#rankSeg', 'rank', 'r']]) { const el = $(id);
+    const paint = () => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset[attr] === S[key]));
+    el.onclick = e => { const b = e.target.closest('button'); if (!b) return; S[key] = b.dataset[attr]; store.set(key, S[key]); paint(); renderCity(); }; paint(); }
+  const L2 = [['crashes', 'State crashes', 'Simulated until the CCRS pipeline runs'], ['posts', 'Guard posts', '5 posts, Fairview and Harbor'], ['staff', 'Staff reports', 'Campus supervisors and officers'], ['community', 'Community reports', 'Above the public threshold only']];
+  $('#layerToggles').innerHTML = L2.map(([k, l, s]) => `<button type="button" role="switch" class="toggle" data-k="${k}" aria-checked="${!!S.layers[k]}"><span style="flex:1">${l}<small>${s}</small></span><span class="kn"></span></button>`).join('');
+  $('#layerToggles').onclick = e => { const b = e.target.closest('.toggle'); if (!b) return; S.layers[b.dataset.k] = !S.layers[b.dataset.k]; b.setAttribute('aria-checked', S.layers[b.dataset.k]); store.set('layers', S.layers); renderCity(); };
+  $('#sevLegend').innerHTML = SEVK.map((k, i) => `<div class="row" style="flex-wrap:nowrap">${sevHTML(k)}<span style="flex:1;height:10px;border-radius:3px;background:var(--page);border:1px solid var(--rule);overflow:hidden"><span style="display:block;height:100%;width:${(i + 1) * 20}%;background:${SEV[k][1]}"></span></span></div>`).join('');
+}
+async function main() {
+  [D.streets, D.schools, D.posts, D.tallies, D.staff, D.community, D.policies] = await Promise.all(['streets.geojson', 'schools.json', 'posts.json', 'guard_tallies.json', 'staff_reports.json', 'community_reports.json', 'policies.json'].map(load));
+  D.crashes = await load('crashes.json').catch(() => load('crashes_simulated.json'));
+  DAYS = [...new Set(D.tallies.map(t => t.date))].sort();
+  INTERSECTIONS = D.posts.map(p => ({name: p.name, lat: p.lat, lon: p.lon}));
+  for (const c of D.community) { const k = c.lat + ',' + c.lon; if (!INTERSECTIONS.some(i => i.lat + ',' + i.lon === k)) INTERSECTIONS.push({name: {'33.67536,-117.90098': 'Coronado Dr & Mendoza Dr', '33.6669,-117.90925': 'Columbia Dr & Hanover Dr'}[k] || 'Corner ' + k, lat: c.lat, lon: c.lon}); }
+  $('#loading').remove(); initMap(); segs();
+  $('#tPost').innerHTML = D.posts.map(p => `<option value="${p.post_id}" ${p.post_id === 'post-04' ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+  $('#tText').value = SAMPLE; $('#tallyForm').onsubmit = parseTally; $('#saveTally').onclick = saveTally; $('#reparse').onclick = () => { $('#tallyOut').classList.add('hide'); $('#tText').focus(); };
+  $('#countList').onclick = e => { const b = e.target.closest('button[data-k]'); if (!b) return; parsed.counts[b.dataset.k] = Math.max(0, parsed.counts[b.dataset.k] + +b.dataset.d); b.parentNode.querySelector('output').textContent = parsed.counts[b.dataset.k]; };
+  chipGroup($('#sSpot'), Object.keys(SPOTS).map(s => [s, s[0].toUpperCase() + s.slice(1)]), () => S.staffSel.spot, v => S.staffSel.spot = v);
+  chipGroup($('#sBeh'), ['sidewalk_riding', 'unsafe_speed', 'weaving_pedestrians', 'no_helmet', 'double_riding', 'emoto_seen'].map(k => [k, BEH[k]]), () => S.staffSel.beh, v => S.staffSel.beh = v, true);
+  $('#sSev').innerHTML = SEVK.slice(0, 4).map(k => `<button type="button" data-v="${k}" aria-pressed="${S.staffSel.sev === k}"><b style="background:${SEV[k][1]};color:${SEV[k][2]}">${SEV[k][0]}</b>${SEV[k][3]}</button>`).join('');
+  $('#sSev').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.staffSel.sev = b.dataset.v; $('#sSev').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  $('#staffForm').onsubmit = sendStaff;
+  $('#cSpot').innerHTML = INTERSECTIONS.map(i => `<option>${esc(i.name)}</option>`).join(''); $('#cSpot').onchange = renderReportMap;
+  chipGroup($('#cBeh'), ['sidewalk_riding', 'unsafe_speed', 'wrong_way', 'group_riding', 'blocking_parking', 'weaving_pedestrians'].map(k => [k, BEH[k]]), () => S.commSel.beh, v => S.commSel.beh = v, true);
+  chipGroup($('#cWhen'), [['This morning', 'This morning'], ['This afternoon', 'This afternoon'], ['Earlier', 'Earlier']], () => S.commSel.when, v => S.commSel.when = v);
+  $('#commForm').onsubmit = sendCommunity; $('#polSearch').oninput = renderPolicies; $('#polFilters').onclick = e => { const b = e.target.closest('.chip'); if (b) { polFilter = b.dataset.f; renderPolicies(); } };
+  $('#spotList').onclick = e => { const b = e.target.closest('.spot'); if (b) selectSpot(b.dataset.id); };
+  $('#copyBrief').onclick = () => navigator.clipboard.writeText(renderBrief.text || '').then(() => toast('Brief copied.'), () => toast('Copy failed.'));
+  $('#toDigest').onclick = () => toast('Added to the monthly digest draft. <a href="#parents">Preview it</a>');
+  $('#resetDemo').onclick = () => { for (const k of ['myTallies', 'myStaff', 'myComm', 'followups']) { S[k] = k === 'followups' ? null : []; store.set(k, S[k]); } renderAll(); toast('Demo reset to the starting data.'); };
+  // dictation where the browser has it (Chrome, Edge, Safari)
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) { const mic = $('#micBtn'); mic.classList.remove('hide'); let rec = null;
+    mic.onclick = () => { if (rec) { rec.stop(); return; } rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = true; const base = ''; $('#tText').value = '';
+      rec.onresult = ev => { $('#tText').value = base + [...ev.results].map(r => r[0].transcript).join(' '); };
+      rec.onend = () => { rec = null; mic.classList.remove('on'); mic.setAttribute('aria-label', 'Dictate'); };
+      rec.onerror = () => toast('Dictation is not available here. Type the note instead.');
+      rec.start(); mic.classList.add('on'); mic.setAttribute('aria-label', 'Stop dictating'); }; }
+  renderPolicies(); renderBrief(); renderDistrict();
+  addEventListener('hashchange', route); route();
+}
+main().catch(err => { $('#loading').textContent = 'Could not load the demo data: ' + err.message + '. Serve the site over http (see web/README.md).'; console.error(err); });
+}
+</script>
+<style>@media (max-width:900px){.spotg{grid-template-columns:minmax(0,1fr)!important}}</style>
+</body>
+</html>
